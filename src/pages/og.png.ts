@@ -18,17 +18,17 @@ function wrap(text: string, max: number) {
 
 export const GET: APIRoute = async () => {
   const tagline = wrap(person.tagline, 58)
-    .map((line, i) => `<text x="80" y="${404 + i * 46}" font-size="32" fill="#c9c9d0">${escape(line)}</text>`)
+    .map((line, i) => `<text x="80" y="${404 + i * 46}" font-size="32" fill="#c6c6c6">${escape(line)}</text>`)
     .join("");
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="Georgia, serif">
-    <rect width="1200" height="630" fill="#131316"/>
-    <rect x="80" y="100" width="96" height="10" rx="5" fill="#f2917d"/>
-    <text x="80" y="220" font-size="88" fill="#ededef">${escape(person.name)}</text>
-    <text x="80" y="300" font-size="40" fill="#f2917d">${escape(person.title)}</text>
+    <rect width="1200" height="630" fill="#131313"/>
+    <rect x="80" y="100" width="96" height="10" rx="5" fill="#ededed"/>
+    <text x="80" y="220" font-size="88" fill="#ededed">${escape(person.name)}</text>
+    <text x="80" y="300" font-size="40" fill="#ededed">${escape(person.title)}</text>
     ${tagline}
-    <text x="80" y="560" font-size="28" fill="#a9a9b2">${escape(person.location)}</text>
-    <text x="1120" y="560" font-size="28" fill="#a9a9b2" text-anchor="end">${escape(new URL(site.url).host)}</text>
+    <text x="80" y="560" font-size="28" fill="#a8a8a8">${escape(person.location)}</text>
+    <text x="1120" y="560" font-size="28" fill="#a8a8a8" text-anchor="end">${escape(new URL(site.url).host)}</text>
   </svg>`;
 
   const png = await sharp(Buffer.from(svg)).png().toBuffer();

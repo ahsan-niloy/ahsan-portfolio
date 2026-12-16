@@ -68,17 +68,22 @@ export const about = [
   "Born in Bangladesh and now based in Kamloops, I like solving problems and turning creative ideas into software people can use.",
 ];
 
-/** Logos shown under About. The `logo` value picks the drawing in TechLogo.astro. */
+/**
+ * Logos shown under About, five to a row. Row one is languages and frameworks,
+ * row two is databases, cloud and tooling. `logo` picks the drawing in TechLogo.astro.
+ */
 export const tools = [
+  { name: "TypeScript", logo: "typescript" },
+  { name: "Python", logo: "python" },
+  { name: "React", logo: "react" },
   { name: "Node.js", logo: "nodejs" },
   { name: "Express", logo: "express" },
-  { name: "TypeScript", logo: "typescript" },
+
   { name: "PostgreSQL", logo: "postgresql" },
-  { name: "React", logo: "react" },
-  { name: "Claude", logo: "claude" },
+  { name: "MongoDB", logo: "mongodb" },
   { name: "AWS", logo: "aws" },
   { name: "GitHub", logo: "github" },
-  { name: "MongoDB", logo: "mongodb" },
+  { name: "Claude", logo: "claude" },
 ] as const;
 
 export const experience = [
@@ -255,7 +260,7 @@ export const stylesPage = {
     {
       id: 2,
       name: "Editorial",
-      note: "Roomy serif layout, dark by default with a light mode.",
+      note: "Roomy serif layout in black and white, dark by default with a light mode.",
     },
     {
       id: 3,

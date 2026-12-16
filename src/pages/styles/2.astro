@@ -29,7 +29,7 @@ const [lede, ...rest] = about;
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
-    <BaseHead themeColor="#131316" />
+    <BaseHead themeColor="#131313" />
     <!-- Runs before the first paint so a saved light choice never flashes dark. -->
     <script is:inline>
       try {
@@ -97,9 +97,9 @@ const [lede, ...rest] = about;
           <ul class="tools">
             {
               tools.map((tool) => (
-                <li>
+                <li title={tool.name}>
                   <TechLogo name={tool.logo} />
-                  {tool.name}
+                  <span class="sr-only">{tool.name}</span>
                 </li>
               ))
             }
@@ -231,7 +231,7 @@ const [lede, ...rest] = about;
       function apply(theme: "dark" | "light") {
         root.dataset.theme = theme;
         label.textContent = theme === "dark" ? button.dataset.toLight! : button.dataset.toDark!;
-        themeColor?.setAttribute("content", theme === "dark" ? "#131316" : "#ffffff");
+        themeColor?.setAttribute("content", theme === "dark" ? "#131313" : "#ffffff");
       }
 
       apply(root.dataset.theme === "light" ? "light" : "dark");
@@ -251,14 +251,12 @@ const [lede, ...rest] = about;
 <style is:global>
   /* Dark is the default. The light values below replace these when chosen. */
   body.s2 {
-    --bg: #131316;
-    --ink: #ededef;
-    --quiet: #a9a9b2;
-    --rule: #303036;
-    --edge: #6c6c76;
-    --wash: #1d1d22;
-    --accent: #f2917d;
-    --on-accent: #1d0d0a;
+    --bg: #131313;
+    --ink: #ededed;
+    --quiet: #a8a8a8;
+    --rule: #303030;
+    --edge: #6e6e6e;
+    --wash: #1f1f1f;
     --serif: "Newsreader Variable", Georgia, serif;
     --sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
     margin: 0;
@@ -270,19 +268,17 @@ const [lede, ...rest] = about;
 
   html[data-theme="light"] body.s2 {
     --bg: #ffffff;
-    --ink: #19191c;
-    --quiet: #5c5c64;
-    --rule: #dedee2;
-    --edge: #85858e;
-    --wash: #f3f3f5;
-    --accent: #9a2a1c;
-    --on-accent: #ffffff;
+    --ink: #171717;
+    --quiet: #5c5c5c;
+    --rule: #dfdfdf;
+    --edge: #858585;
+    --wash: #f3f3f3;
     color-scheme: light;
   }
 
   html:has(body.s2) {
     scroll-behavior: smooth;
-    background: #131316;
+    background: #131313;
   }
 
   html[data-theme="light"]:has(body.s2) {
@@ -291,17 +287,17 @@ const [lede, ...rest] = about;
 
   .s2 a {
     color: var(--ink);
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
     text-underline-offset: 0.22em;
   }
 
   .s2 a:hover {
-    color: var(--accent);
+    color: var(--quiet);
   }
 
   .s2 :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
   }
 
@@ -318,6 +314,13 @@ const [lede, ...rest] = about;
 
   .s2 .skip:focus {
     top: 16px;
+  }
+
+  .s2 mark.todo {
+    border: 1px dashed var(--edge);
+    background: transparent;
+    color: var(--ink);
+    font-weight: 500;
   }
 
   /* Buttons. Written two classes deep so the link colours above cannot override them. */
@@ -349,16 +352,16 @@ const [lede, ...rest] = about;
   }
 
   .s2 .btn.primary {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--on-accent);
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
     font-weight: 600;
   }
 
   .s2 .btn.primary:hover {
     border-color: var(--ink);
-    background: var(--ink);
-    color: var(--bg);
+    background: transparent;
+    color: var(--ink);
   }
 
   .s2 .btn.square {
@@ -477,7 +480,8 @@ const [lede, ...rest] = about;
   .s2 .side nav a[aria-current] {
     color: var(--ink);
     text-decoration-line: underline;
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--ink);
+    text-decoration-thickness: 2px;
   }
 
   .s2 main {
@@ -520,51 +524,19 @@ const [lede, ...rest] = about;
 
   .s2 .tools {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px 12px;
-    max-width: 420px;
+    grid-template-columns: repeat(5, 1fr);
+    justify-items: center;
+    gap: 28px 8px;
+    max-width: 440px;
   }
 
-  .s2 .tools li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    font: 500 0.82rem/1.3 var(--sans);
-    text-align: center;
+  /* Every logo takes the same grey, including AWS, which ships with its own fill. */
+  .s2 .tools .logo {
+    color: var(--quiet);
   }
 
-  /* Brand colours. Express and GitHub are black brands, so they follow the text colour. */
-  .s2 .logo.nodejs {
-    color: #5fa04e;
-  }
-
-  .s2 .logo.typescript {
-    color: #3178c6;
-  }
-
-  .s2 .logo.postgresql {
-    color: #5b87e8;
-  }
-
-  .s2 .logo.react {
-    color: #61dafb;
-  }
-
-  .s2 .logo.claude {
-    color: #d97757;
-  }
-
-  .s2 .logo.mongodb {
-    color: #47a248;
-  }
-
-  html[data-theme="light"] .s2 .logo.postgresql {
-    color: #4169e1;
-  }
-
-  html[data-theme="light"] .s2 .logo.react {
-    color: #087ea4;
+  .s2 .tools .logo path {
+    fill: currentColor;
   }
 
   .s2 h3 {
