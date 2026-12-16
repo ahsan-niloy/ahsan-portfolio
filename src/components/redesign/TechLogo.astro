@@ -1,0 +1,57 @@
+---
+// One brand logo, drawn inline. Paths come from Simple Icons (CC0); AWS from Devicon (MIT).
+import {
+  siClaude,
+  siExpress,
+  siGithub,
+  siMongodb,
+  siNodedotjs,
+  siPostgresql,
+  siReact,
+  siTypescript,
+} from "simple-icons";
+import aws from "../../assets/logos/aws.svg?raw";
+
+const paths = {
+  nodejs: siNodedotjs.path,
+  express: siExpress.path,
+  typescript: siTypescript.path,
+  postgresql: siPostgresql.path,
+  react: siReact.path,
+  claude: siClaude.path,
+  github: siGithub.path,
+  mongodb: siMongodb.path,
+};
+
+interface Props {
+  name: keyof typeof paths | "aws";
+}
+
+const { name } = Astro.props;
+---
+
+<span class={`logo ${name}`} aria-hidden="true">
+  {
+    name === "aws" ? (
+      <Fragment set:html={aws} />
+    ) : (
+      <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+        <path d={paths[name]} />
+      </svg>
+    )
+  }
+</span>
+
+<style is:global>
+  .logo {
+    display: block;
+    width: 34px;
+    height: 34px;
+  }
+
+  .logo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

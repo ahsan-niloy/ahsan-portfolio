@@ -13,7 +13,6 @@ import StyleSwitcher from "../../components/redesign/StyleSwitcher.astro";
 import {
   about,
   contact,
-  earlierWork,
   experience,
   facts,
   links,
@@ -110,6 +109,7 @@ const summary = [
                   {job.role} <span class="at">@</span> {job.org}
                 </h3>
                 <p class="comment"># {job.orgNote}</p>
+                <p><Ext href={job.link.href}>{job.link.label}</Ext></p>
                 <ul class="added">
                   {job.points.map((point) => <li>{point}</li>)}
                 </ul>
@@ -119,25 +119,6 @@ const summary = [
               </article>
             ))
           }
-
-          <h3 class="cmd later">
-            <span aria-hidden="true"><b>$</b> {terminal.commands.earlier}</span>
-            <span class="sr-only">{ui.earlier}</span>
-          </h3>
-          <ul class="log">
-            {
-              earlierWork.map((job) => (
-                <li>
-                  <span class="when">
-                    <Rich text={job.dates} />
-                  </span>
-                  <span>
-                    <strong>{job.title}.</strong> <Rich text={job.text} />
-                  </span>
-                </li>
-              ))
-            }
-          </ul>
         </section>
 
         <section id="projects" aria-labelledby="h-projects">
@@ -196,8 +177,6 @@ const summary = [
           </ul>
           <p class="cmd end" aria-hidden="true"><b>$</b> {terminal.end} <span class="cursor"></span></p>
         </section>
-
-        <footer>{ui.footer}</footer>
       </main>
     </div>
 
@@ -455,19 +434,6 @@ const summary = [
     font-weight: 600;
   }
 
-  .s3 .later {
-    margin: 40px 0 10px;
-    font-weight: 400;
-    font-size: 0.95rem;
-  }
-
-  .s3 .log li {
-    display: grid;
-    gap: 0 20px;
-    padding: 8px 0;
-    border-bottom: 1px dashed var(--line);
-  }
-
   .s3 .lead {
     margin: 10px 0 6px;
     font-weight: 600;
@@ -539,19 +505,11 @@ const summary = [
     background: var(--text);
   }
 
-  .s3 footer {
-    margin-top: 56px;
-    padding: 16px 0 8px;
-    color: var(--quiet);
-    font: 400 0.82rem var(--mono);
-  }
-
   @media (min-width: 640px) {
     .s3 .block dl {
       grid-template-columns: 110px minmax(0, 1fr);
     }
 
-    .s3 .log li,
     .s3 .contacts li {
       grid-template-columns: 120px minmax(0, 1fr);
     }

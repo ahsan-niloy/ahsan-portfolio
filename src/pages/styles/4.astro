@@ -12,7 +12,6 @@ import StyleSwitcher from "../../components/redesign/StyleSwitcher.astro";
 import {
   about,
   contact,
-  earlierWork,
   experience,
   facts,
   links,
@@ -99,23 +98,12 @@ const summary = [
                     {job.role}, {job.org}
                   </h3>
                   <p class="quiet">{job.orgNote}</p>
+                  <p><Ext href={job.link.href}>{job.link.label}</Ext></p>
                   <ul class="points">
                     {job.points.map((point) => <li>{point}</li>)}
                   </ul>
                   <p>
                     <Rich text={job.tools} />
-                  </p>
-                </li>
-              ))
-            }
-            {
-              earlierWork.map((job) => (
-                <li>
-                  <p class="when">
-                    <Rich text={job.dates} />
-                  </p>
-                  <p>
-                    <strong>{job.title}.</strong> <Rich text={job.text} />
                   </p>
                 </li>
               ))
@@ -167,8 +155,6 @@ const summary = [
             <Ext href={links.resume.href}>{links.resume.handle}</Ext>
           </p>
         </section>
-
-        <footer>{ui.footer}</footer>
       </main>
     </div>
 
@@ -532,13 +518,6 @@ const summary = [
 
   .s4 .email:hover {
     background: var(--ink);
-  }
-
-  .s4 footer {
-    margin-top: 72px;
-    padding: 16px 0 8px;
-    color: var(--quiet);
-    font-size: 0.9rem;
   }
 
   @media (min-width: 640px) {

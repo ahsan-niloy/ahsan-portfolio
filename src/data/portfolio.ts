@@ -68,31 +68,32 @@ export const about = [
   "Born in Bangladesh and now based in Kamloops, I like solving problems and turning creative ideas into software people can use.",
 ];
 
+/** Logos shown under About. The `logo` value picks the drawing in TechLogo.astro. */
+export const tools = [
+  { name: "Node.js", logo: "nodejs" },
+  { name: "Express", logo: "express" },
+  { name: "TypeScript", logo: "typescript" },
+  { name: "PostgreSQL", logo: "postgresql" },
+  { name: "React", logo: "react" },
+  { name: "Claude", logo: "claude" },
+  { name: "AWS", logo: "aws" },
+  { name: "GitHub", logo: "github" },
+  { name: "MongoDB", logo: "mongodb" },
+] as const;
+
 export const experience = [
   {
     role: "Co-owner",
     org: "Rule off Thirds",
     orgNote: "Digital marketing and production agency",
-    dates: "[TODO: start date] to present",
+    dates: "March 2025 to present",
+    link: { label: "ruleoffthirds.com", href: "https://ruleoffthirds.com/" },
     points: [
       "Self-hosted infrastructure",
       "Automation tooling",
       "Client websites and systems",
     ],
     tools: "[TODO: tools you use here, such as hosting, containers or CI]",
-  },
-];
-
-export const earlierWork = [
-  {
-    title: "Door-to-door sales, Telus",
-    text: "Sold home security and other Telus home services.",
-    dates: "[TODO: dates]",
-  },
-  {
-    title: "Pest control",
-    text: "[TODO: company and one line about the work]",
-    dates: "[TODO: dates]",
   },
 ];
 
@@ -110,7 +111,7 @@ export type Project = {
   description: string;
   role: string;
   stack: string[];
-  links: { label: string; href?: string; todo?: string }[];
+  links: { label: string; href?: string; todo?: string; icon?: "github" | "play" }[];
   image?: { src: string; alt: string; width: number; height: number };
   imageTodo?: string;
   /** Columns from left to right. Nodes in the same column sit side by side in the system. */
@@ -125,15 +126,15 @@ export const projects: Project[] = [
     context: "Team project, COMP 3540",
     description:
       "Students find events on a campus map, hold seats, buy tickets through a simulated checkout and get a QR ticket. Clubs sell tickets, door staff check people in, and university staff approve clubs and events. Built without frameworks or libraries.",
-    role: "[TODO: your role on the team]",
-    stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+    role: "Lead developer.",
+    stack: ["PHP", "MySQL", "JavaScript"],
     links: [
-      { label: "Code", href: "https://github.com/ahsan-niloy/packpass" },
+      { label: "Code", icon: "github", href: "https://github.com/ahsan-niloy/packpass" },
       { label: "Live demo", todo: "[TODO: live demo link]" },
     ],
     imageTodo: "[TODO: screenshot]",
     diagram: [
-      [{ label: "Browser", detail: "HTML, CSS, JavaScript", kind: "client" }],
+      [{ label: "Browser", detail: "JavaScript", kind: "client" }],
       [{ label: "Web server", detail: "PHP", kind: "service" }],
       [{ label: "Database", detail: "MySQL", kind: "data" }],
     ],
@@ -145,10 +146,10 @@ export const projects: Project[] = [
     context: "Mobile development course, Fall 2024",
     description:
       "Scan a product's barcode to look at its ingredients and get recommendations that suit your skin. Firebase handles sign-in and data, and GPT-4 is used for image analysis.",
-    role: "I led the design, connected Firebase for data and sign-in, and built the barcode scanning.",
-    stack: ["Java", "Firebase", "GPT-4"],
+    role: "Lead developer. I built the Android app in Java, set up Firebase with user sign-in, and built the barcode scanning.",
+    stack: ["Java", "Android", "Firebase", "GPT-4"],
     links: [
-      { label: "Demo video", href: "https://youtube.com/shorts/x9dly2Enjko" },
+      { label: "Demo video", icon: "play", href: "https://youtube.com/shorts/x9dly2Enjko" },
     ],
     image: {
       src: "/skinsense-cover.jpg",
@@ -171,11 +172,12 @@ export const projects: Project[] = [
     context: "Acres Industry Innovation Competition, Fall 2024",
     description:
       "A sensor device detects fire, toxic gas, extreme temperatures and panic alerts, and a web dashboard shows them to the site team in real time.",
-    role: "I designed the interface, built the website and Firebase back end, and worked on connecting the Arduino hardware.",
+    role: "Back-end development, including connecting the back end to the Arduino hardware.",
     stack: ["JavaScript", "Firebase", "Arduino"],
     links: [
       {
         label: "Demo video",
+        icon: "play",
         href: "https://www.youtube.com/watch?v=Pgs2mwteLsQ",
       },
     ],
@@ -189,33 +191,6 @@ export const projects: Project[] = [
       [{ label: "Sensor device", detail: "Arduino", kind: "device" }],
       [{ label: "Firebase", detail: "Real-time data, sign-in", kind: "data" }],
       [{ label: "Dashboard", detail: "JavaScript", kind: "client" }],
-    ],
-  },
-  {
-    slug: "luxe",
-    name: "Luxe Studios",
-    summary: "Wedding business website.",
-    context: "A Rule off Thirds brand, July 2024",
-    description:
-      "Website for a wedding photography and videography business, with service sections and a photo gallery.",
-    role: "I designed and built the site.",
-    stack: ["HTML", "CSS", "JavaScript", "GSAP", "Firebase"],
-    links: [{ label: "Live site", todo: "[TODO: live site link]" }],
-    image: {
-      src: "/luxestudio-cover.jpg",
-      alt: "Laptop showing the Luxe Studios home page with a couple outdoors",
-      width: 800,
-      height: 450,
-    },
-    diagram: [
-      [
-        {
-          label: "Website",
-          detail: "HTML, CSS, JavaScript, GSAP",
-          kind: "client",
-        },
-      ],
-      [{ label: "Firebase", detail: "Back end", kind: "data" }],
     ],
   },
 ];
@@ -232,12 +207,13 @@ export const ui = {
   socialNav: "Contact links",
   about: "About",
   experience: "Experience",
-  earlier: "Earlier work",
   projects: "Projects",
   role: "My part",
   stack: "Built with",
   diagram: "How it fits together",
-  footer: "Built with Astro.",
+  tools: "Tools I work with",
+  lightMode: "Light mode",
+  darkMode: "Dark mode",
   allStyles: "All styles",
   styleSwitcher: "Switch style",
   newTab: "opens in a new tab",
@@ -259,7 +235,6 @@ export const terminal = {
   commands: {
     about: "cat about.md",
     experience: "cat experience.log",
-    earlier: "tail experience.log",
     projects: "ls projects/",
     contact: "./contact.sh",
   },
@@ -280,7 +255,7 @@ export const stylesPage = {
     {
       id: 2,
       name: "Editorial",
-      note: "White, roomy and serif, laid out like a magazine profile.",
+      note: "Roomy serif layout, dark by default with a light mode.",
     },
     {
       id: 3,

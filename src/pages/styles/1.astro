@@ -10,7 +10,6 @@ import StyleSwitcher from "../../components/redesign/StyleSwitcher.astro";
 import {
   about,
   contact,
-  earlierWork,
   experience,
   links,
   nav,
@@ -81,6 +80,7 @@ const social = ["github", "linkedin", "email"] as const;
                       {job.role}, {job.org}
                     </h3>
                     <p class="quiet">{job.orgNote}</p>
+                    <p><Ext href={job.link.href}>{job.link.label}</Ext></p>
                     <ul class="points">
                       {job.points.map((point) => <li>{point}</li>)}
                     </ul>
@@ -92,22 +92,6 @@ const social = ["github", "linkedin", "email"] as const;
               ))
             }
           </ol>
-
-          <h3 class="subhead">{ui.earlier}</h3>
-          <ul class="list">
-            {
-              earlierWork.map((job) => (
-                <li class="entry job">
-                  <p class="when">
-                    <Rich text={job.dates} />
-                  </p>
-                  <p>
-                    <strong>{job.title}.</strong> <Rich text={job.text} />
-                  </p>
-                </li>
-              ))
-            }
-          </ul>
         </section>
 
         <section id="projects" aria-labelledby="h-projects">
@@ -171,8 +155,6 @@ const social = ["github", "linkedin", "email"] as const;
             <Ext href={links.resume.href}>{links.resume.handle}</Ext>
           </p>
         </section>
-
-        <footer>{ui.footer}</footer>
       </main>
     </div>
 
@@ -373,11 +355,6 @@ const social = ["github", "linkedin", "email"] as const;
     font-weight: 700;
   }
 
-  .s1 .subhead {
-    margin: 32px 0 8px;
-    font-size: 1.05rem;
-  }
-
   .s1 .entry {
     position: relative;
     display: grid;
@@ -501,14 +478,6 @@ const social = ["github", "linkedin", "email"] as const;
     font-size: clamp(1.25rem, 3.4vw, 1.9rem);
     font-weight: 700;
     overflow-wrap: anywhere;
-  }
-
-  .s1 footer {
-    margin-top: 72px;
-    padding: 20px 0 24px;
-    border-top: 1px solid var(--line);
-    color: var(--quiet);
-    font-size: 0.9rem;
   }
 
   @media (max-width: 639px) {
