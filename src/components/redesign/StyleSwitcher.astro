@@ -1,0 +1,75 @@
+---
+// Only for comparing the previews. Delete once a style is chosen.
+import { stylesPage, ui } from "../../data/portfolio";
+
+interface Props {
+  current: number;
+}
+
+const { current } = Astro.props;
+---
+
+<nav class="switcher" aria-label={ui.styleSwitcher}>
+  <a href="/styles">{ui.allStyles}</a>
+  {
+    stylesPage.styles.map((style) => (
+      <a
+        href={`/styles/${style.id}`}
+        aria-current={style.id === current ? "page" : undefined}
+        aria-label={`${style.id}, ${style.name}`}
+        title={style.name}
+      >
+        {style.id}
+      </a>
+    ))
+  }
+</nav>
+
+<style>
+  .switcher {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    width: max-content;
+    margin: 0 auto;
+    padding: 4px;
+    margin-bottom: 16px;
+    background: #fff;
+    border: 1px solid #c9ccd4;
+    border-radius: 999px;
+    font: 500 13px/1 system-ui, sans-serif;
+    position: relative;
+    z-index: 20;
+  }
+
+  /* Two classes deep so a page's own link colour cannot override these. */
+  .switcher a {
+    color: #1b1d23;
+    text-decoration: none;
+    padding: 7px 11px;
+    border-radius: 999px;
+  }
+
+  .switcher a:hover {
+    background: #eceef3;
+  }
+
+  .switcher a[aria-current="page"] {
+    background: #1b1d23;
+    color: #fff;
+  }
+
+  .switcher a:focus-visible {
+    outline: 2px solid #2b5cd9;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 1024px) {
+    .switcher {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      margin: 0;
+    }
+  }
+</style>

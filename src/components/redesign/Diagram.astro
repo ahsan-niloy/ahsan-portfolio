@@ -1,0 +1,206 @@
+---
+// A small left-to-right system diagram. Stacks top-to-bottom on narrow screens.
+import { ui, type DiagramNode } from "../../data/portfolio";
+
+interface Props {
+  tiers: DiagramNode[][];
+  name: string;
+}
+
+const { tiers, name } = Astro.props;
+---
+
+<ol class="flow" aria-label={`${name}: ${ui.diagram}`}>
+  {
+    tiers.map((tier) => (
+      <li class:list={["tier", { split: tier.length > 1 }]}>
+        {tier.map((node) => (
+          <div class={`node ${node.kind}`}>
+            <b>{node.label}</b>
+            <span>{node.detail}</span>
+          </div>
+        ))}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  /* --edge is the connector colour, set by the page. --gap is the space the arrows cross. */
+  .flow {
+    --gap: 32px;
+    --twin: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tier {
+    position: relative;
+    display: grid;
+    grid-auto-rows: 1fr;
+    gap: var(--twin);
+    min-width: 0;
+  }
+
+  .tier.split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .node {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 68px;
+    padding: 10px 14px;
+    border: 2px solid var(--edge);
+    border-radius: 8px;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  b {
+    font-size: 1rem;
+  }
+
+  span {
+    font-size: 0.82rem;
+  }
+
+  .client {
+    background: #fff;
+  }
+
+  .service {
+    background: #e7ebff;
+  }
+
+  .data {
+    background: #fff1cc;
+    border-radius: 22px / 11px;
+    border-top-width: 6px;
+  }
+
+  .device {
+    background: #e0f4e9;
+    border-style: dashed;
+  }
+
+  /* Narrow screens: arrows point down. */
+  .tier + .tier .node::before,
+  .tier + .tier .node::after,
+  .tier.split::before,
+  .tier.split::after {
+    content: "";
+    position: absolute;
+  }
+
+  .tier + .tier .node::before {
+    left: calc(50% - 1px);
+    bottom: calc(100% + 2px);
+    width: 2px;
+    height: var(--gap);
+    background: var(--edge);
+  }
+
+  .tier + .tier .node::after {
+    left: calc(50% - 6px);
+    bottom: calc(100% + 2px);
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top: 8px solid var(--edge);
+  }
+
+  .tier + .tier .node.data::before,
+  .tier + .tier .node.data::after {
+    bottom: calc(100% + 6px);
+  }
+
+  /* One source feeding two nodes: a short stem and a bar that joins them. */
+  .tier + .tier.split .node::before {
+    height: calc(var(--gap) / 2);
+  }
+
+  .tier.split::before {
+    left: calc(50% - 1px);
+    bottom: calc(100% + var(--gap) / 2);
+    width: 2px;
+    height: calc(var(--gap) / 2);
+    background: var(--edge);
+  }
+
+  .tier.split::after {
+    bottom: calc(100% + var(--gap) / 2 - 1px);
+    left: calc((100% - var(--twin)) / 4);
+    right: calc((100% - var(--twin)) / 4);
+    height: 2px;
+    background: var(--edge);
+  }
+
+  @media (min-width: 640px) {
+    .flow {
+      --gap: 44px;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .tier {
+      flex: 1 1 0;
+    }
+
+    .tier.split {
+      grid-template-columns: 1fr;
+    }
+
+    .tier + .tier .node::before,
+    .tier + .tier.split .node::before {
+      left: auto;
+      right: calc(100% + 2px);
+      bottom: auto;
+      top: calc(50% - 1px);
+      width: var(--gap);
+      height: 2px;
+    }
+
+    .tier + .tier .node::after {
+      left: auto;
+      right: calc(100% + 2px);
+      bottom: auto;
+      top: calc(50% - 6px);
+      border: 6px solid transparent;
+      border-right: 0;
+      border-left: 8px solid var(--edge);
+    }
+
+    .tier + .tier .node.data::before,
+    .tier + .tier .node.data::after {
+      bottom: auto;
+    }
+
+    .tier + .tier.split .node::before {
+      width: calc(var(--gap) / 2);
+    }
+
+    .tier.split::before {
+      left: auto;
+      right: calc(100% + var(--gap) / 2);
+      bottom: auto;
+      top: calc(50% - 1px);
+      width: calc(var(--gap) / 2);
+      height: 2px;
+    }
+
+    .tier.split::after {
+      left: auto;
+      right: calc(100% + var(--gap) / 2 - 1px);
+      top: calc((100% - var(--twin)) / 4);
+      bottom: calc((100% - var(--twin)) / 4);
+      width: 2px;
+      height: auto;
+    }
+  }
+</style>

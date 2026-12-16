@@ -1,0 +1,22 @@
+---
+// Prints a string and highlights any [TODO: ...] inside it.
+interface Props {
+  text: string;
+}
+
+const parts = Astro.props.text.split(/(\[TODO[^\]]*\])/g).filter(Boolean);
+---
+
+{parts.map((part) => (part.startsWith("[TODO") ? <mark class="todo">{part}</mark> : part))}
+
+<style is:global>
+  mark.todo {
+    background: #ffe08a;
+    color: #3d2e00;
+    font-weight: 600;
+    padding: 0 0.3em;
+    border-radius: 3px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+</style>

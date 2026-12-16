@@ -1,0 +1,117 @@
+---
+// Chooser page linking to the four previews.
+import BaseHead from "../../components/redesign/BaseHead.astro";
+import { person, stylesPage } from "../../data/portfolio";
+
+// Background, text and accent of each style, for the little swatch.
+const swatches: Record<number, [string, string, string]> = {
+  1: ["#0d1728", "#eef3fc", "#ffb695"],
+  2: ["#ffffff", "#19191c", "#9a2a1c"],
+  3: ["#111416", "#86d996", "#7fcbe8"],
+  4: ["#1e2d96", "#f4f6fc", "#ffd25a"],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead themeColor="#ffffff" title={`${stylesPage.title} | ${person.name}`} />
+  </head>
+  <body class="chooser">
+    <main>
+      <h1>{stylesPage.title}</h1>
+      <p>{stylesPage.intro}</p>
+      <ul>
+        {
+          stylesPage.styles.map((style) => (
+            <li>
+              <a href={`/styles/${style.id}`}>
+                <span class="swatch" aria-hidden="true">
+                  {swatches[style.id].map((color) => (
+                    <i style={`background:${color}`} />
+                  ))}
+                </span>
+                <span>
+                  <strong>
+                    {style.id}. {style.name}
+                  </strong>
+                  <span class="note">{style.note}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </body>
+</html>
+
+<style>
+  .chooser {
+    margin: 0;
+    background: #fff;
+    color: #1b1d23;
+    font: 400 1.0625rem/1.6 system-ui, sans-serif;
+  }
+
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 64px 24px;
+  }
+
+  h1 {
+    margin-bottom: 8px;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  ul {
+    margin-top: 32px;
+  }
+
+  li + li {
+    margin-top: 12px;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid #d5d8df;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:hover {
+    border-color: #1b1d23;
+  }
+
+  a:focus-visible {
+    outline: 2px solid #2b5cd9;
+    outline-offset: 3px;
+  }
+
+  .swatch {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 60px;
+    overflow: hidden;
+    border: 1px solid #c9ccd4;
+    border-radius: 8px;
+  }
+
+  strong {
+    display: block;
+    font-size: 1.15rem;
+  }
+
+  .note {
+    display: block;
+    color: #555b68;
+    font-size: 0.95rem;
+  }
+</style>

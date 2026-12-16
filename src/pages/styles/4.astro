@@ -1,0 +1,645 @@
+---
+// Style 4: Architecture. Every project drawn as a system diagram.
+import "@fontsource-variable/red-hat-display";
+import "@fontsource-variable/red-hat-text";
+import BaseHead from "../../components/redesign/BaseHead.astro";
+import Diagram from "../../components/redesign/Diagram.astro";
+import Ext from "../../components/redesign/Ext.astro";
+import Icon from "../../components/redesign/Icon.astro";
+import Rich from "../../components/redesign/Rich.astro";
+import ScrollSpy from "../../components/redesign/ScrollSpy.astro";
+import StyleSwitcher from "../../components/redesign/StyleSwitcher.astro";
+import {
+  about,
+  contact,
+  earlierWork,
+  experience,
+  facts,
+  links,
+  nav,
+  person,
+  projects,
+  ui,
+} from "../../data/portfolio";
+
+const social = ["github", "linkedin", "email"] as const;
+const summary = [
+  [facts.degree, person.education.degree],
+  [facts.school, person.education.school],
+  [facts.graduates, person.education.graduation],
+  [facts.location, person.location],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead themeColor="#1e2d96" />
+  </head>
+  <body class="s4">
+    <a class="skip" href="#content">{ui.skip}</a>
+
+    <div class="shell">
+      <header class="side">
+        <div>
+          <h1>{person.name}</h1>
+          <p class="title">{person.title}</p>
+          <p class="tagline">{person.tagline}</p>
+          <p class="status">{person.status}</p>
+
+          <nav data-spy aria-label={ui.sectionNav}>
+            <ul>
+              {nav.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
+            </ul>
+          </nav>
+        </div>
+
+        <div class="social" aria-label={ui.socialNav} role="group">
+          {
+            social.map((key) => (
+              <Ext href={links[key].href} label={links[key].label} class="icon-link">
+                <Icon name={key} />
+              </Ext>
+            ))
+          }
+          <Ext href={links.resume.href} class="resume">
+            <Icon name="resume" size={15} />
+            {links.resume.label}
+          </Ext>
+          <Rich text={links.resume.todo} />
+        </div>
+      </header>
+
+      <main id="content">
+        <section id="about" aria-labelledby="h-about">
+          <h2 id="h-about">{ui.about}</h2>
+          {about.map((paragraph) => <p class="prose"><Rich text={paragraph} /></p>)}
+          <dl class="glance">
+            {
+              summary.map(([key, value]) => (
+                <div>
+                  <dt>{key}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+
+        <section id="experience" aria-labelledby="h-experience">
+          <h2 id="h-experience">{ui.experience}</h2>
+          <ol class="timeline">
+            {
+              experience.map((job) => (
+                <li class="current">
+                  <p class="when">
+                    <Rich text={job.dates} />
+                  </p>
+                  <h3>
+                    {job.role}, {job.org}
+                  </h3>
+                  <p class="quiet">{job.orgNote}</p>
+                  <ul class="points">
+                    {job.points.map((point) => <li>{point}</li>)}
+                  </ul>
+                  <p>
+                    <Rich text={job.tools} />
+                  </p>
+                </li>
+              ))
+            }
+            {
+              earlierWork.map((job) => (
+                <li>
+                  <p class="when">
+                    <Rich text={job.dates} />
+                  </p>
+                  <p>
+                    <strong>{job.title}.</strong> <Rich text={job.text} />
+                  </p>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <section id="projects" aria-labelledby="h-projects">
+          <h2 id="h-projects">{ui.projects}</h2>
+          {
+            projects.map((project) => (
+              <article class="system">
+                <h3>{project.name}</h3>
+                <p class="lead">{project.summary}</p>
+                <p class="quiet">{project.context}</p>
+                <Diagram tiers={project.diagram} name={project.name} />
+                <p class="prose">{project.description}</p>
+                <p class="prose">
+                  <strong>{ui.role}:</strong> <Rich text={project.role} />
+                </p>
+                <p class="stack">
+                  <strong>{ui.stack}:</strong> {project.stack.join(", ")}
+                </p>
+                <p class="actions">
+                  {project.links.map((link) =>
+                    link.href ? (
+                      <Ext href={link.href} class="button">
+                        {link.label}
+                      </Ext>
+                    ) : (
+                      <span>
+                        <Rich text={link.todo!} />
+                      </span>
+                    ),
+                  )}
+                </p>
+              </article>
+            ))
+          }
+        </section>
+
+        <section id="contact" aria-labelledby="h-contact">
+          <h2 id="h-contact">{contact.heading}</h2>
+          <p class="prose">{contact.text}</p>
+          <p><a class="email" href={links.email.href}>{links.email.handle}</a></p>
+          <p class="actions">
+            <Ext href={links.linkedin.href}>{links.linkedin.label}</Ext>
+            <Ext href={links.github.href}>{links.github.label}</Ext>
+            <Ext href={links.resume.href}>{links.resume.handle}</Ext>
+          </p>
+        </section>
+
+        <footer>{ui.footer}</footer>
+      </main>
+    </div>
+
+    <StyleSwitcher current={4} />
+    <ScrollSpy />
+  </body>
+</html>
+
+<style is:global>
+  body.s4 {
+    --rail: #1e2d96;
+    --rail-text: #dfe4ff;
+    --sun: #ffd25a;
+    --canvas: #f4f6fc;
+    --dot: #c6cee6;
+    --ink: #121838;
+    --quiet: #4b5478;
+    --edge: #1e2d96;
+    --display: "Red Hat Display Variable", system-ui, sans-serif;
+    margin: 0;
+    background-color: var(--canvas);
+    background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 "Red Hat Text Variable", system-ui, sans-serif;
+    color-scheme: light;
+  }
+
+  html:has(body.s4) {
+    scroll-behavior: smooth;
+    background: #f4f6fc;
+  }
+
+  .s4 a {
+    color: var(--rail);
+    text-underline-offset: 0.2em;
+  }
+
+  .s4 :focus-visible {
+    outline: 3px solid #b35c00;
+    outline-offset: 3px;
+  }
+
+  .s4 .side :focus-visible {
+    outline-color: var(--sun);
+  }
+
+  .s4 .skip {
+    position: absolute;
+    left: 16px;
+    top: -80px;
+    z-index: 30;
+    padding: 10px 16px;
+    background: var(--sun);
+    color: var(--ink);
+    font-weight: 700;
+    border-radius: 6px;
+  }
+
+  .s4 .skip:focus {
+    top: 16px;
+  }
+
+  .s4 h1,
+  .s4 h2,
+  .s4 h3 {
+    font-family: var(--display);
+    line-height: 1.15;
+  }
+
+  .s4 .side {
+    padding: 48px 24px 32px;
+    background: var(--rail);
+    color: var(--rail-text);
+  }
+
+  .s4 h1 {
+    color: #fff;
+    font-size: clamp(2.5rem, 5vw, 3.3rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    max-width: 8em;
+  }
+
+  .s4 .title {
+    margin-top: 16px;
+    color: var(--sun);
+    font: 600 1.25rem/1.4 var(--display);
+    max-width: 24ch;
+  }
+
+  .s4 .tagline {
+    margin-top: 14px;
+    max-width: 34ch;
+  }
+
+  .s4 .status {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 0.9rem;
+  }
+
+  /* Section links drawn as a small pipeline. */
+  .s4 .side nav {
+    margin-top: 28px;
+  }
+
+  .s4 .side nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 20px;
+  }
+
+  .s4 .side nav li {
+    position: relative;
+  }
+
+  .s4 .side nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 0;
+    color: var(--rail-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .s4 .side nav a::before {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--rail-text);
+    border-radius: 3px;
+  }
+
+  .s4 .side nav a:hover {
+    color: #fff;
+  }
+
+  .s4 .side nav a[aria-current] {
+    color: var(--sun);
+  }
+
+  .s4 .side nav a[aria-current]::before {
+    background: var(--sun);
+    border-color: var(--sun);
+  }
+
+  .s4 .social {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .s4 .side .icon-link,
+  .s4 .side .resume {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 8px;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+  }
+
+  .s4 .side .icon-link:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .s4 .side .resume {
+    padding: 0 16px;
+    background: var(--sun);
+    border-color: var(--sun);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .s4 main {
+    min-width: 0;
+    padding: 0 24px 24px;
+  }
+
+  .s4 section {
+    padding-top: 56px;
+  }
+
+  .s4 h2 {
+    margin-bottom: 24px;
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .s4 .prose {
+    max-width: 64ch;
+  }
+
+  .s4 .prose + .prose {
+    margin-top: 12px;
+  }
+
+  .s4 .glance {
+    display: grid;
+    gap: 2px;
+    margin-top: 28px;
+    background: var(--edge);
+    border: 2px solid var(--edge);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .s4 .glance div {
+    padding: 12px 16px;
+    background: #fff;
+  }
+
+  .s4 dt {
+    color: var(--quiet);
+    font-size: 0.85rem;
+  }
+
+  .s4 dd {
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .s4 .timeline > li {
+    position: relative;
+    padding: 0 0 28px 34px;
+  }
+
+  .s4 .timeline > li::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 16px;
+    bottom: -8px;
+    width: 2px;
+    background: var(--edge);
+  }
+
+  .s4 .timeline > li:last-child::before {
+    display: none;
+  }
+
+  .s4 .timeline > li::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border: 2px solid var(--edge);
+    border-radius: 50%;
+  }
+
+  .s4 .timeline > li.current::after {
+    background: var(--sun);
+  }
+
+  .s4 h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .s4 .when,
+  .s4 .quiet {
+    color: var(--quiet);
+    font-size: 0.92rem;
+  }
+
+  .s4 .points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .s4 .points li {
+    padding: 4px 12px;
+    background: #fff;
+    border: 1px solid var(--edge);
+    border-radius: 6px;
+    font-size: 0.92rem;
+  }
+
+  .s4 .system + .system {
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 2px dashed #9aa5cf;
+  }
+
+  .s4 .system h3 {
+    font-size: 1.75rem;
+  }
+
+  .s4 .lead {
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .s4 .system .flow {
+    margin: 20px 0;
+  }
+
+  .s4 .stack {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: var(--quiet);
+  }
+
+  .s4 .stack strong {
+    color: var(--ink);
+  }
+
+  .s4 .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    margin-top: 16px;
+    font-weight: 600;
+  }
+
+  .s4 .button {
+    padding: 6px 18px;
+    background: var(--rail);
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  .s4 .button:hover {
+    background: var(--ink);
+  }
+
+  .s4 .email {
+    display: inline-block;
+    margin: 20px 0 4px;
+    padding: 14px 22px;
+    background: var(--rail);
+    color: #fff;
+    border-radius: 10px;
+    font: 700 clamp(1.05rem, 2.6vw, 1.5rem)/1.3 var(--display);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .s4 .email:hover {
+    background: var(--ink);
+  }
+
+  .s4 footer {
+    margin-top: 72px;
+    padding: 16px 0 8px;
+    color: var(--quiet);
+    font-size: 0.9rem;
+  }
+
+  @media (min-width: 640px) {
+    .s4 .glance {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .s4 .shell {
+      display: grid;
+      grid-template-columns: 420px minmax(0, 1fr);
+    }
+
+    .s4 .side {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      height: 100vh;
+      height: 100dvh;
+      overflow-y: auto;
+      padding: 72px 40px 48px;
+    }
+
+    .s4 .side nav ul {
+      display: block;
+    }
+
+    .s4 .side nav li + li::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: -10px;
+      height: 20px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .s4 main {
+      width: 100%;
+      max-width: 900px;
+      box-sizing: border-box;
+      padding: 0 64px 24px;
+    }
+
+    .s4 section {
+      padding-top: 72px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .s4 .side {
+      padding: 36px 36px 24px;
+    }
+
+    .s4 h1 {
+      font-size: 2.5rem;
+    }
+
+    .s4 .title {
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+
+    .s4 .tagline {
+      margin-top: 8px;
+      font-size: 0.98rem;
+    }
+
+    .s4 .status {
+      margin-top: 10px;
+    }
+
+    .s4 .side nav {
+      margin-top: 16px;
+    }
+
+    .s4 .side nav a {
+      padding: 5px 0;
+    }
+
+    .s4 .side nav li + li::before {
+      top: -6px;
+      height: 12px;
+    }
+
+    .s4 .social {
+      margin-top: 16px;
+    }
+
+    .s4 section {
+      padding-top: 48px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html:has(body.s4) {
+      scroll-behavior: auto;
+    }
+  }
+</style>

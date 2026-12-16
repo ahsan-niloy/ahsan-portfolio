@@ -1,0 +1,42 @@
+---
+// Marks the section link for whatever is on screen. The page works fully without it.
+---
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-spy] a[href^='#']")];
+  const sections = links
+    .map((link) => document.getElementById(link.hash.slice(1)))
+    .filter((el): el is HTMLElement => el !== null);
+
+  let queued = false;
+
+  function update() {
+    queued = false;
+    if (!sections.length) return;
+
+    const line = window.innerHeight * 0.35;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    }
+
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    if (atBottom) current = sections[sections.length - 1];
+
+    for (const link of links) {
+      if (link.hash === `#${current.id}`) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  function queue() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  }
+
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", queue);
+  update();
+</script>
