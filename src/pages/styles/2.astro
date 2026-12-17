@@ -122,9 +122,6 @@ const [lede, ...rest] = about;
                   <ul class="points">
                     {job.points.map((point) => <li>{point}</li>)}
                   </ul>
-                  <p class="body">
-                    <Rich text={job.tools} />
-                  </p>
                   <p class="actions">
                     <Ext href={job.link.href} class="btn">
                       <Icon name="external" size={15} />
@@ -174,9 +171,9 @@ const [lede, ...rest] = about;
                   </div>
                 </dl>
                 <p class="actions">
-                  {project.links.map((link) =>
+                  {project.links.map((link, index) =>
                     link.href ? (
-                      <Ext href={link.href} class="btn primary">
+                      <Ext href={link.href} class={index === 0 ? "btn primary" : "btn"}>
                         {link.icon && <Icon name={link.icon} size={16} />}
                         {link.label}
                       </Ext>

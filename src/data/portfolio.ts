@@ -98,7 +98,6 @@ export const experience = [
       "Automation tooling",
       "Client systems",
     ],
-    tools: "[TODO: tools you use here, such as hosting, containers or CI]",
   },
 ];
 
@@ -155,6 +154,7 @@ export const projects: Project[] = [
     stack: ["Java", "Android", "Firebase", "GPT-4"],
     links: [
       { label: "Demo video", icon: "play", href: "https://youtube.com/shorts/x9dly2Enjko" },
+      { label: "Code", icon: "github", href: "https://github.com/ahsan-niloy/SkinSensePro" },
     ],
     image: {
       src: "/skinsense-cover.jpg",
