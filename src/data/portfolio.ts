@@ -1381,6 +1381,20 @@ export const projects: Project[] = [
           ],
         },
         {
+          id: "device",
+          heading: "The device",
+          blocks: [
+            {
+              type: "figure",
+              file: "sitegardian/device-drawing.jpg",
+              zoom: true,
+              alt: "Line drawing of a small box-shaped device. On the left its parts are shown apart: a lens, a front cover with small holes and a speaker grille, a circuit board, a battery, a frame, a box with a seal and a back plate fixed with screws, and a clip. On the right is the assembled device with its clip above a wall mount that is fixed with two screws.",
+              caption:
+                "Device drawing. The parts shown apart on the left, and the assembled unit on its wall mount on the right. Select it to open it full size.",
+            },
+          ],
+        },
+        {
           id: "what-i-did",
           heading: "In more detail",
           blocks: [
