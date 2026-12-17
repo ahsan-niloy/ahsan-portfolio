@@ -122,8 +122,10 @@ export type Block =
   /** The project's `diagram`, drawn with a caption. */
   | { type: "diagram"; caption?: string }
   | { type: "video"; href: string; label: string; image: { src: string; width: number; height: number } }
-  /** One picture at the full width of the page. `file` is a path under src/assets. */
-  | { type: "figure"; file: string; alt: string; caption?: string }
+  /** One picture at the full width of the page. `file` is a path under src/assets. With `zoom`, it links to a larger copy. */
+  | { type: "figure"; file: string; alt: string; caption?: string; zoom?: boolean }
+  /** Code in a box that scrolls sideways. `label` names it for screen readers. */
+  | { type: "code"; label: string; text: string }
   /**
    * `file` is a path under src/assets. A strip scrolls sideways, a grid wraps.
    * With `zoom`, each picture links to a larger copy, for screens with small text.
@@ -589,26 +591,35 @@ export const projects: Project[] = [
   {
     slug: "packpass",
     name: "PackPass",
-    summary: "Campus events and ticketing for Thompson Rivers University.",
-    context: "Course project, COMP 3540: Advanced Web Programming",
+    summary: "Campus events and ticketing where no seat is ever sold twice.",
+    context: "Working prototype, now being rebuilt as a production-style system",
     description:
-      "Students find events on a campus map, hold seats, buy tickets through a simulated checkout and get a QR ticket. Clubs sell tickets, door staff check people in, and university staff approve clubs and events. Built without frameworks or libraries.",
-    role: "Lead developer.",
+      "Students find events on a map of the campus, pick a specific seat, pay through a simulated checkout and get a QR ticket. Clubs sell tickets, door staff check people in with a phone, and university staff approve clubs and events. The database guarantees the seat: in a test, 200 buyers race for 10 seats and exactly 10 win, with no double bookings.",
+    role: "Solo. I did the product planning, UX and UI design, database, backend, frontend and the cloud and DevOps plan.",
     stack: ["PHP", "MySQL", "JavaScript"],
     links: [
       { label: "Code", icon: "github", href: "https://github.com/ahsan-niloy/packpass" },
       { label: "Live demo", todo: "[TODO: live demo link]" },
     ],
-    imageTodo: "[TODO: screenshot]",
+    image: {
+      src: "/packpass-cover.jpg",
+      alt: "PackPass case study cover: an event list beside the campus map, a ticket with a QR code and the door scanner on a phone",
+      width: 1280,
+      height: 720,
+    },
     diagram: [
       [{ label: "Browser", detail: "JavaScript", kind: "client" }],
       [{ label: "Web server", detail: "PHP", kind: "service" }],
       [{ label: "Database", detail: "MySQL", kind: "data" }],
     ],
-    pageLabel: "Project details",
+    pageLabel: "Read the case study",
     page: {
       metaDescription:
-        "PackPass is a campus events and ticketing web app for Thompson Rivers University, built with PHP, MySQL and JavaScript. Ahsan Habib Niloy was the lead developer.",
+        "PackPass is a campus events and ticketing app where no seat is ever sold twice, enforced in the database. Ahsan Habib Niloy planned, designed and built it, from the seat locking to the cloud and CI/CD plan.",
+      ogImage: {
+        src: "/packpass-social.jpg",
+        alt: "PackPass case study: campus events and ticketing where no seat is ever sold twice",
+      },
       stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
       sections: [
         {
@@ -617,77 +628,550 @@ export const projects: Project[] = [
           blocks: [
             {
               type: "lede",
-              text: "PackPass is a mobile-first web app for campus events and ticketing at Thompson Rivers University.",
+              text: "PackPass is a mobile-first web app for campus events and ticketing, built so that no seat is ever sold twice.",
+            },
+            {
+              type: "figure",
+              file: "packpass/cover.jpg",
+              alt: "PackPass case study cover: an event list beside the campus map, a ticket with a QR code and the door scanner on a phone",
             },
             {
               type: "p",
-              text: "Students find events on a map of the campus, hold seats, buy tickets through a simulated checkout and get a QR ticket. Clubs run their own pages and sell tickets, door staff check people in, and university staff approve clubs and events.",
+              text: "Students find events on a map of the campus, pick a specific seat, pay through a simulated checkout and get a QR ticket. Clubs run their own pages and sell tickets, door staff check people in with a phone, and university staff approve clubs and events.",
+            },
+            {
+              type: "p",
+              text: "The interesting part is the guarantee behind the screens. When hundreds of students press Buy the second tickets open, no seat is sold twice, and the database enforces that, not the browser.",
+            },
+            {
+              type: "facts",
+              rows: [
+                {
+                  term: "Prototype",
+                  text: "Working end to end, with 15 core screens plus club tools and an admin console.",
+                },
+                {
+                  term: "Rebuild",
+                  text: "In progress, as a production-style system: React, Vite, a PHP 8 REST API, MySQL 8, Docker, GitHub Actions, AWS (ECS Fargate, RDS, S3, CloudFront) and Terraform. The React frontend, the AWS infrastructure and the pipeline are still to finish.",
+                },
+              ],
             },
             { type: "summary" },
-            { type: "diagram" },
-          ],
-        },
-        {
-          id: "how-it-works",
-          heading: "How it works",
-          blocks: [
             {
-              type: "items",
-              items: [
-                {
-                  title: "Students",
-                  text: "Browse events on the campus map or as a list and filter by category. Pick seats on a seat map, which are held for a short time during checkout, pay with a test card and get tickets with QR codes. Students can also save events and get notifications.",
-                },
-                {
-                  title: "Clubs",
-                  text: "Each club has its own page, a dashboard with a sales chart, event creation (including paid events with seats), attendee lists and a door scanner. Owners, organizers and door staff get different permissions. A club that is still waiting for verification can only post free events.",
-                },
-                {
-                  title: "University staff",
-                  text: "Admins approve or reject clubs and events, handle reports, suspend and restore users, edit the campus buildings on the map, and change settings such as the service fee and the seat hold time. Every admin action goes into an audit log.",
-                },
-              ],
+              type: "p",
+              text: "I planned it the way a product team would: a written plan with scope, roles, risks and go or no-go gates, a design system before any page, the hardest engineering problem designed first, and a deployment pipeline planned alongside the code instead of after it.",
             },
           ],
         },
         {
-          id: "under-the-hood",
-          heading: "Under the hood",
-          blocks: [
-            {
-              type: "items",
-              items: [
-                {
-                  title: "A seat is never sold twice",
-                  text: "Every seat that can be sold is a row in the database. Holding and buying a seat runs in a serializable transaction that locks the event and then the seat rows. Check-in is a single update that only works while a ticket is still valid, so only the first scan counts. Deadlocks are retried automatically.",
-                },
-                {
-                  title: "Tested under load",
-                  text: "Two scripts run against the real pages. One makes about 300 checks as every kind of user, including attempts that must be refused. The other sends 200 buyers at 10 seats at once.",
-                },
-                {
-                  title: "No frameworks",
-                  text: "Built with HTML, CSS, JavaScript, PHP and MySQL only, with no libraries and no build step. The code follows the MVC pattern with its own front controller: models hold the SQL, controllers prepare data and views hold the HTML.",
-                },
-                {
-                  title: "A strict database",
-                  text: "19 InnoDB tables. Prices are stored as whole cents, statuses are ENUM columns the database enforces, and every table records an id, a creation time and who created the row.",
-                },
-                {
-                  title: "Safe by default",
-                  text: "Passwords use password_hash(). Sessions use a secure cookie with a timeout, logins are rate limited, one-time email links store only a hash, and a Content Security Policy blocks inline scripts.",
-                },
-              ],
-            },
-          ],
-        },
-        {
-          id: "screens",
-          heading: "Screens",
+          id: "problem",
+          heading: "The problem and the users",
           blocks: [
             {
               type: "p",
-              text: "[TODO: add screenshots of the map, the seat map and the door scanner]",
+              text: "Campus events are announced on posters, Instagram, Moodle and email, and tickets are handled with Google Forms, third-party sites or paper lists. That causes four real problems:",
+            },
+            {
+              type: "list",
+              items: [
+                "Organizers cannot cap capacity reliably.",
+                "Popular events get oversold or double-booked when many people register at once.",
+                "Door check-in is slow and easy to cheat, because a screenshot can be reused.",
+                "Students have no single place to see what is on, where, and whether it is free.",
+              ],
+            },
+            { type: "heading", text: "Goals" },
+            {
+              type: "list",
+              items: [
+                "One campus calendar that students can browse, search and filter, with a map as the home screen.",
+                "Reserved seating that never sells the same seat twice, even under a rush.",
+                "Instant QR tickets, email confirmations and phone-based check-in that blocks reused tickets.",
+                "Dashboards so organizers see sales and attendance, and admins control what gets published.",
+              ],
+            },
+            { type: "heading", text: "Who uses it" },
+            {
+              type: "facts",
+              rows: [
+                { term: "Guest", text: "Anyone not signed in. Can browse and search published events." },
+                {
+                  term: "Student",
+                  text: "Any registered user. Can reserve seats, check out, view QR tickets, cancel and save events.",
+                },
+                {
+                  term: "Club owner, organizer, door staff",
+                  text: "People inside a club. Owners edit the club and manage members. Organizers create events and see sales. Door staff scan tickets only.",
+                },
+                {
+                  term: "Admin",
+                  text: "University events staff. Verify clubs, approve events, manage users, venues and buildings, and read reports and the audit log.",
+                },
+              ],
+            },
+            {
+              type: "p",
+              text: "One rule shaped the data model: only verified clubs can charge for tickets. Individuals and unverified clubs can host free events, and an admin approves every event before it goes public.",
+            },
+          ],
+        },
+        {
+          id: "planning",
+          heading: "How I planned it",
+          blocks: [
+            {
+              type: "p",
+              text: "I wrote a single plan document first and treated it as the source of truth for every later decision.",
+            },
+            {
+              type: "items",
+              items: [
+                {
+                  title: "Scope as a list of screens",
+                  text: "34 screens, each with its states (loading, empty, error), so nothing was a surprise during the build.",
+                },
+                {
+                  title: "Risk first",
+                  text: "Seat locking and concurrency were designed on paper, with the exact SQL and a pass condition, before any interface existed.",
+                },
+                {
+                  title: "Ordered phases with gates",
+                  text: "Requirements, then schema and API skeleton, then accounts and discovery, then seats and checkout, then tickets and check-in, then dashboards and hardening. Each gate was a go or no-go check.",
+                },
+                {
+                  title: "A decision log",
+                  text: "Every real choice (stack, map approach, payment simulation, who can charge) was written down with the reason, so I could change one without reopening the rest.",
+                },
+                {
+                  title: "Hand-off rules",
+                  text: "Design tokens live in one stylesheet, class names describe components, and each repeated item is built from one template. That keeps the design portable between a prototype and the final build.",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "design",
+          heading: "Product and design",
+          blocks: [
+            {
+              type: "p",
+              text: "I designed mobile first at 390px wide, then scaled up to desktop. The visual direction is called Sunbeam: a warm yellow, a pink highlight for saves, live and free badges, and one geometric typeface, Outfit. Shapes are large and rounded, and the one signature motif is the notched ticket edge, used only on tickets.",
+            },
+            {
+              type: "p",
+              text: "The design system has three token layers (primitive, semantic and component), so a colour or radius changes in one place. Components read tokens only, with no raw colour values.",
+            },
+            {
+              type: "p",
+              text: "The map is the home screen. I traced the real TRU Kamloops campus map into an isometric SVG: 41 numbered buildings, parking lots by type, roads, fields and trees. Event pins sit on the building where the event happens, and organizers pick a venue by dragging a pin.",
+            },
+            { type: "heading", text: "On a phone" },
+            {
+              type: "p",
+              text: "The student and door-staff journey, from finding an event to the door scanner. Every screen here is from the working prototype.",
+            },
+            {
+              type: "gallery",
+              layout: "strip",
+              label: "Phone screens, scroll sideways",
+              images: [
+                {
+                  file: "packpass/m-home.jpg",
+                  alt: "Phone home screen with a search bar, category chips, the campus map with event pins and a list of events happening now",
+                  caption: "Explore. Campus map with live event pins and a draggable list.",
+                },
+                {
+                  file: "packpass/m-event.jpg",
+                  alt: "Phone event page with a lantern illustration, the date and place, spots left and a Get tickets bar",
+                  caption: "Event. Photo, details, live spots left and a sticky ticket bar.",
+                },
+                {
+                  file: "packpass/m-seats.jpg",
+                  alt: "Phone seat map with a stage at the top, rows A to H and a Continue button",
+                  caption: "Pick seats. A real seat map. Seats are held for 10 minutes once you continue.",
+                },
+                {
+                  file: "packpass/m-ticket.jpg",
+                  alt: "Phone confirmation screen that says You are going, with a yellow ticket showing a QR code",
+                  caption: "Ticket. A QR code and a backup code, issued after checkout.",
+                },
+                {
+                  file: "packpass/m-scanner-valid.jpg",
+                  alt: "Door scanner screen in green that says Valid, with the check-in count and a ticket code field",
+                  caption: "Check in. Staff scan at the door, and the first scan turns green.",
+                },
+                {
+                  file: "packpass/m-scanner-used.jpg",
+                  alt: "Door scanner screen in pink that says Already used, with who admitted the ticket",
+                  caption: "Reuse blocked. A second scan is refused and shows who admitted it.",
+                },
+              ],
+            },
+            { type: "heading", text: "On a desktop" },
+            {
+              type: "gallery",
+              layout: "grid",
+              zoom: true,
+              label: "Desktop screens",
+              images: [
+                {
+                  file: "packpass/home-desktop.jpg",
+                  alt: "Home page with category filters, a list of event cards and the campus map",
+                  caption: "Home. The event list beside the campus map.",
+                },
+                {
+                  file: "packpass/event-desktop.jpg",
+                  alt: "Event page for a cultural night with a Get tickets card that asks the visitor to log in",
+                  caption: "Event page. Details, spots left and the ticket card.",
+                },
+                {
+                  file: "packpass/seat-map.jpg",
+                  alt: "Seat map with rows A to H, a stage, a price legend and a summary of two chosen seats with the total",
+                  caption: "Seat map. A live price summary and a ten minute hold.",
+                },
+                {
+                  file: "packpass/checkout.jpg",
+                  alt: "Checkout with a contact email, a test mode payment form and an order summary with a hold timer",
+                  caption: "Checkout. Payments are simulated, with a test card and a hold timer.",
+                },
+                {
+                  file: "packpass/tickets-confirmation.jpg",
+                  alt: "Confirmation page that says You are going, with a yellow ticket and a QR code",
+                  caption: "Confirmation. The ticket arrives straight away, and is emailed too.",
+                },
+                {
+                  file: "packpass/clubs.jpg",
+                  alt: "Clubs page with category filters and seven verified clubs",
+                  caption: "Clubs. Seven verified clubs, each with its own page.",
+                },
+              ],
+            },
+            { type: "heading", text: "Clubs and admins" },
+            {
+              type: "p",
+              text: "Clubs and admins get their own consoles. Club owners see tickets sold, places left, revenue and check-ins, with a sales chart and an event table. University staff get a review queue for clubs and events, reports, users and venues, an audit log, and a building editor for the map. Select a screen to open it full size.",
+            },
+            {
+              type: "gallery",
+              layout: "grid",
+              zoom: true,
+              label: "Club and admin screens",
+              images: [
+                {
+                  file: "packpass/club-dashboard.jpg",
+                  alt: "Club dashboard with tickets sold, places left, revenue, a chart of tickets sold per day and a table of the club's events",
+                  caption: "Club dashboard. A sales chart and an event table.",
+                },
+                {
+                  file: "packpass/admin-overview.jpg",
+                  alt: "Admin console with a review queue of clubs and events, a sales chart and recent activity",
+                  caption: "Admin console. The review queue and recent activity.",
+                },
+                {
+                  file: "packpass/admin-map-editor.jpg",
+                  alt: "Admin building and map editor with the campus map and a form for the selected building",
+                  caption:
+                    "Building and map editor. Choose a building on the map, then set its rooms and capacity and whether organizers can pick it as a venue.",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "seats",
+          heading: "Never selling a seat twice",
+          blocks: [
+            {
+              type: "lede",
+              text: "This is the part I would talk about in an interview.",
+            },
+            {
+              type: "p",
+              text: "Every seat for an event is one row in the database. Holding or buying a seat runs inside a transaction at the serializable isolation level, and the seat rows are locked while it runs:",
+            },
+            {
+              type: "code",
+              label: "SQL that holds two seats inside a locking transaction",
+              text: `SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+START TRANSACTION;
+SELECT id, status FROM event_seats
+ WHERE event_id = ? AND seat_id IN (?, ?)
+ ORDER BY seat_id
+ FOR UPDATE;
+-- abort if any row is not 'available'
+UPDATE event_seats
+   SET status = 'held', held_by = ?, hold_expires_at = NOW() + INTERVAL 10 MINUTE
+ WHERE event_id = ? AND seat_id IN (?, ?);
+COMMIT;`,
+            },
+            { type: "heading", text: "What makes it hold up under load" },
+            {
+              type: "items",
+              items: [
+                {
+                  title: "Row locks",
+                  text: "A second buyer for the same seat waits on the lock, then sees it is taken.",
+                },
+                {
+                  title: "Ordered locking",
+                  text: "Seats are always locked in ascending id order, so two buyers can never wait on each other in a circle.",
+                },
+                {
+                  title: "Short timeouts",
+                  text: "A lock wait gives up in seconds with a clear \"seat just taken\" message instead of hanging.",
+                },
+                {
+                  title: "Deadlock retry",
+                  text: "If MySQL still reports a deadlock, the transaction is retried automatically.",
+                },
+                {
+                  title: "Database work only inside the transaction",
+                  text: "Emails are sent after commit, so a slow mail server can never hold a seat lock.",
+                },
+                {
+                  title: "Ten minute holds",
+                  text: "A visible countdown, automatic release of expired holds, and checkout rejects any hold past its expiry.",
+                },
+                {
+                  title: "A last line of defence",
+                  text: "A unique key on event and seat for issued tickets, and money stored as DECIMAL.",
+                },
+                {
+                  title: "Check-in is one atomic update",
+                  text: "The update only succeeds while the ticket is still valid, so only the first scan wins, and a second scan shows when and by whom it was used.",
+                },
+              ],
+            },
+            { type: "heading", text: "How I proved it" },
+            {
+              type: "p",
+              text: "A test script sends 200 buyers at 10 seats at the same moment. The pass condition is exactly 10 winners, zero double-booked seats and every losing request answered within 5 seconds. In the prototype it passes. In the rebuild it will run in CI against a real MySQL container, and a merge will be blocked if it fails.",
+            },
+          ],
+        },
+        {
+          id: "architecture",
+          heading: "Architecture and stack",
+          blocks: [
+            {
+              type: "p",
+              text: "The prototype runs on PHP and MySQL with plain JavaScript. The production plan is a classic three-tier design: the React app never touches the database, and the PHP API owns every transaction.",
+            },
+            {
+              type: "figure",
+              file: "packpass/system-architecture.png",
+              zoom: true,
+              alt: "Diagram of the planned AWS architecture: CloudFront in front of an S3 bucket for the React app and a load balancer, an ECS Fargate PHP API, an RDS MySQL database, and S3, SES, Secrets Manager and CloudWatch alongside, with GitHub Actions and ECR deploying into it",
+              caption:
+                "The planned production architecture on AWS, defined in Terraform. Solid arrows are request paths. Dashed arrows are supporting services and deployment. Select it to open it full size.",
+            },
+            { type: "heading", text: "The planned stack" },
+            {
+              type: "facts",
+              rows: [
+                {
+                  term: "Frontend",
+                  text: "React with Vite and React Router, and mobile-first CSS with custom properties. Fast builds, a real component model, and the seat map as inline SVG so every seat is a clickable element.",
+                },
+                {
+                  term: "API",
+                  text: "A PHP 8 REST API on my own MVC structure, with one front controller. Small, fast, and every request path is explicit.",
+                },
+                {
+                  term: "Database",
+                  text: "MySQL 8 (InnoDB) through PDO prepared statements. It needs real row locking and serializable transactions.",
+                },
+                {
+                  term: "Containers",
+                  text: "Docker, multi-stage images, and Docker Compose for local development. The same image from laptop to production.",
+                },
+                {
+                  term: "Cloud",
+                  text: "AWS: ECS Fargate, RDS MySQL, S3, CloudFront, SES, Secrets Manager and CloudWatch. Managed pieces, so the focus stays on the app.",
+                },
+                {
+                  term: "Infrastructure as code",
+                  text: "Terraform, with one state per environment. Every resource is reviewed in a pull request.",
+                },
+                {
+                  term: "CI/CD",
+                  text: "GitHub Actions with OIDC to AWS, so there are no long-lived cloud keys anywhere.",
+                },
+                {
+                  term: "Quality",
+                  text: "PHPUnit, Vitest, PHPStan, ESLint, a Postman collection and a concurrency load test. Tests at every level, including the one that matters most.",
+                },
+                {
+                  term: "Tooling",
+                  text: "Git and GitHub with pull-request review, so every change is reviewed before it merges.",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "devops",
+          heading: "CI/CD and cloud",
+          blocks: [
+            {
+              type: "p",
+              text: "The pipeline is part of the plan, not an afterthought. It is the pipeline I am building for the rebuild, and it is not finished yet. Every pull request is tested the same way, and every merge ships the same way.",
+            },
+            {
+              type: "figure",
+              file: "packpass/cicd-pipeline.png",
+              zoom: true,
+              alt: "Diagram of the planned GitHub Actions pipeline: five checks on every pull request, then on merge to main push images, deploy staging, smoke tests, one click approval, deploy production, and verify or roll back",
+              caption: "The planned CI/CD pipeline. Select it to open it full size.",
+            },
+            {
+              type: "items",
+              items: [
+                {
+                  title: "On every pull request",
+                  text: "Lint and static analysis, unit tests, integration tests against a real MySQL service container (including the seat-locking concurrency test), a Docker build with a vulnerability scan and a secret scan, and a Terraform plan posted back on the pull request. Branch protection requires all checks green and a review.",
+                },
+                {
+                  title: "On merge to main",
+                  text: "Push the image to ECR, deploy to staging, run smoke tests (log in, hold, buy, scan), wait for one approval click, deploy the same image to production with an ECS circuit breaker, then verify with health checks and roll back automatically if alarms fire.",
+                },
+              ],
+            },
+            { type: "heading", text: "Principles I am building around" },
+            {
+              type: "items",
+              items: [
+                {
+                  title: "No long-lived keys",
+                  text: "GitHub assumes an AWS role through OIDC for each job. Plan and apply use separate roles with least privilege.",
+                },
+                {
+                  title: "Build once, promote by tag",
+                  text: "The image that passed staging is the image that reaches production. Configuration and secrets come from the environment and Secrets Manager, never from the image.",
+                },
+                {
+                  title: "Everything in Terraform",
+                  text: "Network, database, service, CDN and alarms. A new environment is a variable file, not a weekend.",
+                },
+                {
+                  title: "Private by default",
+                  text: "The API and database sit in private subnets. Only the load balancer and CloudFront face the internet.",
+                },
+                {
+                  title: "Observable releases",
+                  text: "CloudWatch alarms on errors, latency and 5xx watch each deploy, and a bad release rolls itself back.",
+                },
+                {
+                  title: "Cost-aware",
+                  text: "Small Fargate tasks, a single small RDS instance for staging, and budget alerts.",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "quality",
+          heading: "Security and testing",
+          blocks: [
+            {
+              type: "p",
+              text: "Security was a requirement from the first page of the plan, because real students would use it.",
+            },
+            {
+              type: "list",
+              items: [
+                "Passwords hashed with strong rules, and email confirmation before buying or creating events.",
+                "Login lockout after repeated failures, one-time password reset links, and rate limits on every form.",
+                "Session cookies with HttpOnly, SameSite and Secure flags, plus an idle timeout.",
+                "A CSRF token on every state-changing request.",
+                "Server-side role and ownership checks on every endpoint, tested for each club and event: a club member can only touch their own club's events.",
+                "Prepared statements only, escaped output, and a Content Security Policy.",
+                "Uploaded photos are checked and redrawn, and stored outside the web root.",
+                "A per-person ticket limit, no card data stored, and an audit log of every admin action.",
+              ],
+            },
+            { type: "heading", text: "Testing and quality" },
+            {
+              type: "list",
+              items: [
+                "A smoke suite of about 300 checks that drives the real pages as every kind of user, including attempts that must be refused (for example, a club owner opening another club's dashboard).",
+                "The concurrency test described above.",
+                "Every page has designed loading, empty and error states.",
+                "Accessibility basics throughout: labelled form fields, visible focus rings, and seat buttons that announce themselves to screen readers (for example \"Row A, seat 1, $15\").",
+              ],
+            },
+          ],
+        },
+        {
+          id: "results",
+          heading: "Numbers and decisions",
+          blocks: [
+            { type: "heading", text: "By the numbers" },
+            {
+              type: "facts",
+              rows: [
+                { term: "Screens planned and designed", text: "34" },
+                { term: "Database tables", text: "19, each with an id, timestamp and creator" },
+                {
+                  term: "Roles",
+                  text: "Guest, student, three club roles and admin, all enforced on the server",
+                },
+                { term: "Campus buildings traced", text: "41" },
+                { term: "Automated checks in the smoke suite", text: "About 300" },
+                { term: "Concurrency test", text: "200 buyers, 10 seats, zero double bookings" },
+                { term: "Seat hold", text: "10 minutes, released automatically" },
+              ],
+            },
+            { type: "heading", text: "Decisions and trade-offs" },
+            {
+              type: "items",
+              items: [
+                {
+                  title: "Lock rows in the database instead of queueing in the app",
+                  text: "The database is already the single source of truth, so the guarantee lives next to the data and survives app restarts and scaling out.",
+                },
+                {
+                  title: "Simulated payments",
+                  text: "Checkout is a realistic flow with approve and decline cases and no card data stored. A payment provider can slot in behind the same interface later.",
+                },
+                {
+                  title: "Admin approval before publishing",
+                  text: "Slower for organizers, but it keeps scams and spam off a campus-wide channel.",
+                },
+                {
+                  title: "Only verified clubs can charge",
+                  text: "One rule that removed a whole class of abuse.",
+                },
+                {
+                  title: "An illustrated map, not a map service",
+                  text: "Full control of the look, no third-party key, and every building id matches the database.",
+                },
+                {
+                  title: "The same image through every environment",
+                  text: "Fewer \"works on staging\" surprises.",
+                },
+                {
+                  title: "Plan before code",
+                  text: "The written plan and decision log meant I could change the stack or a screen without losing track of why anything existed.",
+                },
+              ],
+            },
+            { type: "heading", text: "What I would do next" },
+            {
+              type: "list",
+              items: [
+                "Finish the production rebuild: the React frontend against the PHP API, then the Terraform modules and the full pipeline above.",
+                "Add Stripe in test mode behind the existing checkout interface.",
+                "Waitlists when an event sells out, and reminder emails 24 hours before an event.",
+                "Two-step login for organizers and admins.",
+                "A heat layer on the map showing activity by building.",
+                "Metrics dashboards and alerting, and load testing at higher concurrency on the AWS stack.",
+              ],
+            },
+            {
+              type: "note",
+              text: "Screens are from the working prototype. The diagrams show the production plan.",
             },
           ],
         },

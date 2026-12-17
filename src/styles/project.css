@@ -231,14 +231,33 @@
   margin: 0;
 }
 
-/* A screen with small text opens larger in a new tab. The picture is the link. */
-.s2 .grid-shots a.zoom {
+/* A picture with small text opens larger in a new tab. The picture is the link. */
+.s2 .grid-shots a.zoom,
+.s2 .shot a.zoom {
   display: block;
   border-radius: 10px;
 }
 
-.s2 .grid-shots a.zoom:hover img {
+.s2 .grid-shots a.zoom:hover img,
+.s2 .shot a.zoom:hover img {
   border-color: var(--edge);
+}
+
+/* Code scrolls sideways inside its box, and the box can be focused to scroll it by keyboard. */
+.s2 .proj pre {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  background: var(--wash);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  color: var(--ink);
+  font: 400 0.875rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  tab-size: 2;
+}
+
+.s2 .proj pre code {
+  font: inherit;
 }
 
 /* When the count is odd, the last picture takes the full width instead of sitting alone. */

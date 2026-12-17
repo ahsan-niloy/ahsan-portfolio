@@ -37,21 +37,27 @@ const missing = project.links.filter((link) => !link.href);
 const homeProjects = `${site.home}#projects`;
 
 // Screenshots live in src/assets, so Astro can resize them and save them as webp.
-const assets = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*/*.jpg", { eager: true });
+const assets = import.meta.glob<{ default: ImageMetadata }>("/src/assets/*/*.{jpg,png}", { eager: true });
 function asset(file: string) {
   const found = assets[`/src/assets/${file}`];
   if (!found) throw new Error(`Missing image: src/assets/${file}`);
   return found.default;
 }
 
-// Screens with small text link to a larger copy, made here once per picture.
+// Pictures with small text link to a larger copy, made here once per picture.
+// The copy is never wider than the original, so nothing is stretched.
 const fullSize: Record<string, string> = {};
+async function addFullSize(file: string) {
+  const original = asset(file);
+  fullSize[file] = (await getImage({ src: original, width: Math.min(original.width, 2200) })).src;
+}
 for (const section of sections) {
   for (const block of section.blocks) {
+    if (block.type === "figure" && block.zoom) {
+      await addFullSize(block.file);
+    }
     if (block.type === "gallery" && block.zoom) {
-      for (const image of block.images) {
-        fullSize[image.file] = (await getImage({ src: asset(image.file), width: 1800 })).src;
-      }
+      for (const image of block.images) await addFullSize(image.file);
     }
   }
 }
@@ -220,9 +226,25 @@ for (const section of sections) {
                   case "figure":
                     return (
                       <figure class="shot">
-                        <Image src={asset(block.file)} alt={block.alt} width={1200} />
+                        {block.zoom ? (
+                          <a
+                            class="zoom"
+                            href={fullSize[block.file]}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${block.caption ?? block.alt} (${ui.fullSize})`}
+                          >
+                            <Image src={asset(block.file)} alt={block.alt} width={1200} />
+                          </a>
+                        ) : (
+                          <Image src={asset(block.file)} alt={block.alt} width={1200} />
+                        )}
                         {block.caption && <figcaption>{block.caption}</figcaption>}
                       </figure>
+                    );
+                  case "code":
+                    return (
+                      <pre role="region" aria-label={block.label} tabindex="0"><code>{block.text}</code></pre>
                     );
                   case "gallery":
                     return block.layout === "strip" ? (
