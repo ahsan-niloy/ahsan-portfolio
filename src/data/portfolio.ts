@@ -887,29 +887,6 @@ export const projects: Project[] = [
           id: "seats",
           heading: "Never selling a seat twice",
           blocks: [
-            {
-              type: "lede",
-              text: "This is the part I would talk about in an interview.",
-            },
-            {
-              type: "p",
-              text: "Every seat for an event is one row in the database. Holding or buying a seat runs inside a transaction at the serializable isolation level, and the seat rows are locked while it runs:",
-            },
-            {
-              type: "code",
-              label: "SQL that holds two seats inside a locking transaction",
-              text: `SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
-START TRANSACTION;
-SELECT id, status FROM event_seats
- WHERE event_id = ? AND seat_id IN (?, ?)
- ORDER BY seat_id
- FOR UPDATE;
--- abort if any row is not 'available'
-UPDATE event_seats
-   SET status = 'held', held_by = ?, hold_expires_at = NOW() + INTERVAL 10 MINUTE
- WHERE event_id = ? AND seat_id IN (?, ?);
-COMMIT;`,
-            },
             { type: "heading", text: "What makes it hold up under load" },
             {
               type: "items",
