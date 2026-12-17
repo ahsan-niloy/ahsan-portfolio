@@ -6,7 +6,7 @@ import "@fontsource-variable/newsreader/opsz-italic.css";
 import "@fontsource-variable/schibsted-grotesk";
 import "../../styles/s2.css";
 import "../../styles/project.css";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import BaseHead from "../../components/redesign/BaseHead.astro";
 import Ext from "../../components/redesign/Ext.astro";
 import FlowDiagram from "../../components/redesign/FlowDiagram.astro";
@@ -43,6 +43,18 @@ function asset(file: string) {
   if (!found) throw new Error(`Missing image: src/assets/${file}`);
   return found.default;
 }
+
+// Screens with small text link to a larger copy, made here once per picture.
+const fullSize: Record<string, string> = {};
+for (const section of sections) {
+  for (const block of section.blocks) {
+    if (block.type === "gallery" && block.zoom) {
+      for (const image of block.images) {
+        fullSize[image.file] = (await getImage({ src: asset(image.file), width: 1800 })).src;
+      }
+    }
+  }
+}
 ---
 
 <!doctype html>
@@ -53,6 +65,8 @@ function asset(file: string) {
       title={`${project.name} | ${person.name}`}
       description={project.page.metaDescription}
       path={`/projects/${project.slug}`}
+      image={project.page.ogImage?.src}
+      imageAlt={project.page.ogImage?.alt}
     />
     <ThemeInit />
   </head>
@@ -203,6 +217,13 @@ function asset(file: string) {
                         </span>
                       </a>
                     );
+                  case "figure":
+                    return (
+                      <figure class="shot">
+                        <Image src={asset(block.file)} alt={block.alt} width={1200} />
+                        {block.caption && <figcaption>{block.caption}</figcaption>}
+                      </figure>
+                    );
                   case "gallery":
                     return block.layout === "strip" ? (
                       <div class="strip" role="region" aria-label={block.label} tabindex="0">
@@ -217,7 +238,19 @@ function asset(file: string) {
                       <div class="grid-shots">
                         {block.images.map((image) => (
                           <figure>
-                            <Image src={asset(image.file)} alt={image.alt} width={900} />
+                            {block.zoom ? (
+                              <a
+                                class="zoom"
+                                href={fullSize[image.file]}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`${image.caption} (${ui.fullSize})`}
+                              >
+                                <Image src={asset(image.file)} alt={image.alt} width={900} />
+                              </a>
+                            ) : (
+                              <Image src={asset(image.file)} alt={image.alt} width={900} />
+                            )}
                             <figcaption>{image.caption}</figcaption>
                           </figure>
                         ))}

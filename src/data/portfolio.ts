@@ -122,11 +122,17 @@ export type Block =
   /** The project's `diagram`, drawn with a caption. */
   | { type: "diagram"; caption?: string }
   | { type: "video"; href: string; label: string; image: { src: string; width: number; height: number } }
-  /** `file` is a path under src/assets. A strip scrolls sideways, a grid wraps. */
+  /** One picture at the full width of the page. `file` is a path under src/assets. */
+  | { type: "figure"; file: string; alt: string; caption?: string }
+  /**
+   * `file` is a path under src/assets. A strip scrolls sideways, a grid wraps.
+   * With `zoom`, each picture links to a larger copy, for screens with small text.
+   */
   | {
       type: "gallery";
       layout: "strip" | "grid";
       label: string;
+      zoom?: boolean;
       images: { file: string; alt: string; caption: string }[];
     }
   | { type: "note"; text: string };
@@ -151,6 +157,8 @@ export type Project = {
   pageLabel: string;
   page: {
     metaDescription: string;
+    /** Picture for link previews, 1200 by 630, in /public. Falls back to the site's picture. */
+    ogImage?: { src: string; alt: string };
     /** Full list for the project page. Falls back to `stack`. */
     stack?: string[];
     sections: Section[];
@@ -168,7 +176,12 @@ export const projects: Project[] = [
     role: "Backend and DevOps engineer, sole developer. I built the API, data layer, model serving, containers, CI and deployment.",
     stack: ["Python", "FastAPI", "PostgreSQL", "Docker Compose", "GitHub Actions", "PyTorch", "React Native"],
     links: [],
-    imageTodo: "[TODO: screenshot]",
+    image: {
+      src: "/dermixa-cover.jpg",
+      alt: "Three phone screens from the Dermixa patient app: the home screen, a skin check question and the assistant chat",
+      width: 1280,
+      height: 753,
+    },
     diagram: [
       [
         { label: "Patient app", detail: "Expo, web and iPhone", kind: "client" },
@@ -186,6 +199,10 @@ export const projects: Project[] = [
     page: {
       metaDescription:
         "Dermixa is an AI skin-health triage platform built at Thompson Rivers University. Ahsan Habib Niloy built the FastAPI backend, the model serving and the deployment pipeline.",
+      ogImage: {
+        src: "/dermixa-social.jpg",
+        alt: "Dermixa case study: an AI skin-health triage platform, built end to end as backend and DevOps, with the admin portal and the patient app",
+      },
       stack: [
         "Python",
         "FastAPI",
@@ -212,6 +229,11 @@ export const projects: Project[] = [
             {
               type: "lede",
               text: "Dermixa lets a person chat with an assistant, upload a photo of a skin concern, and get a plain-language result.",
+            },
+            {
+              type: "figure",
+              file: "dermixa/cover.jpg",
+              alt: "Dermixa case study cover: an AI skin-health triage platform built end to end as backend and DevOps, shown with the admin portal and two phone screens of the patient app",
             },
             {
               type: "p",
@@ -274,6 +296,87 @@ export const projects: Project[] = [
                 {
                   title: "Admin portal",
                   text: "A plain JavaScript single page served at /admin. It handles model upload and versioning, benchmark runs, a performance dashboard, user management with filters and content management. A built-in patient simulator lets the professor test every feature from one place.",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "screens",
+          heading: "Screens",
+          blocks: [
+            { type: "heading", text: "Patient app" },
+            {
+              type: "p",
+              text: "The app opens on a chat. A person can ask a question, or start a skin check: a few quick questions, then two photos.",
+            },
+            {
+              type: "gallery",
+              layout: "strip",
+              label: "Patient app screens, scroll sideways",
+              images: [
+                {
+                  file: "dermixa/patient-home.jpg",
+                  alt: "Patient app home screen with a greeting, a Check a spot card and three common questions",
+                  caption: "Home. Ask a question, check a spot, or pick a common question.",
+                },
+                {
+                  file: "dermixa/patient-chat.jpg",
+                  alt: "Chat screen with a question about breaking out on the chin, the assistant's reply and buttons to start a skin check or keep chatting",
+                  caption: "Chat. The assistant answers and offers to start a skin check.",
+                },
+                {
+                  file: "dermixa/patient-skin-check.jpg",
+                  alt: "Skin check screen asking how long the person has had it, then whether it itches, hurts, both or neither",
+                  caption: "Skin check. Quick questions with tappable answers, before the photos.",
+                },
+                {
+                  file: "dermixa/patient-explore.jpg",
+                  alt: "Explore screen with topic filters and article cards on hormonal acne, wildfire smoke and a first skincare routine",
+                  caption: "Explore. Short articles, grouped by topic.",
+                },
+              ],
+            },
+            { type: "heading", text: "Admin portal" },
+            {
+              type: "p",
+              text: "The research team runs the app from here, without a developer: which models run and in what order, what the assistant asks, how urgent each condition starts, the red-flag rules and the care plans. Select a screen to open it full size.",
+            },
+            {
+              type: "gallery",
+              layout: "grid",
+              zoom: true,
+              label: "Admin portal screens",
+              images: [
+                {
+                  file: "dermixa/admin-models.jpg",
+                  alt: "Admin Models page showing the four-step analysis pipeline and a table with the DermFM-Zero screener model",
+                  caption:
+                    "Models. The analysis pipeline: photo checks, a broad screener, specialists in running order, then red-flag rules and a result level. Each step has a version picker.",
+                },
+                {
+                  file: "dermixa/admin-questions.jpg",
+                  alt: "Admin page listing five skin check questions beside a phone preview of the first question",
+                  caption:
+                    "Assistant and questions. The skin check questions in order, with a live preview of how question one looks on the phone.",
+                },
+                {
+                  file: "dermixa/admin-conditions.jpg",
+                  alt: "Admin Conditions page with counts at the top and a table of conditions such as acne and atopic eczema",
+                  caption:
+                    "Conditions. Each condition has a starting level, the model that covers it and its care plan.",
+                },
+                {
+                  file: "dermixa/admin-red-flags.jpg",
+                  alt: "Admin Red-flag rules page with a rule for emergency symptoms and two rules that raise a result to Orange, each with an on and off switch",
+                  caption:
+                    "Red-flag rules. These raise a result's level when certain answers come together. They can only raise a level, never lower it.",
+                },
+                {
+                  file: "dermixa/admin-care-plans.jpg",
+                  alt: "Admin Care plans table listing plan names, the conditions each is used for and a check-in time",
+                  caption:
+                    "Care plans. Self-care steps for each condition, and when the app checks in again.",
                 },
               ],
             },
@@ -869,6 +972,7 @@ export const ui = {
   forProject: "for",
   projectContact: "Questions about this project? Email is the quickest way to reach me.",
   playVideo: "opens YouTube in a new tab",
+  fullSize: "full size, opens in a new tab",
   allStyles: "All styles",
   styleSwitcher: "Switch style",
   newTab: "opens in a new tab",

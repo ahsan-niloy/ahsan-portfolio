@@ -193,6 +193,8 @@
 
 .s2 .strip figure {
   flex: none;
+  /* A caption wraps to the width of its screen instead of pushing the next screen away. */
+  width: min-content;
   margin: 0;
   scroll-snap-align: start;
 }
@@ -216,12 +218,34 @@
   margin: 0;
 }
 
-.s2 .grid-shots img {
+.s2 .grid-shots img,
+.s2 .shot img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--rule);
   border-radius: 10px;
+}
+
+.s2 .shot {
+  margin: 0;
+}
+
+/* A screen with small text opens larger in a new tab. The picture is the link. */
+.s2 .grid-shots a.zoom {
+  display: block;
+  border-radius: 10px;
+}
+
+.s2 .grid-shots a.zoom:hover img {
+  border-color: var(--edge);
+}
+
+/* When the count is odd, the last picture takes the full width instead of sitting alone. */
+@media (min-width: 640px) {
+  .s2 .grid-shots figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .s2 .proj figcaption {
