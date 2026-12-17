@@ -590,7 +590,7 @@ export const projects: Project[] = [
     slug: "packpass",
     name: "PackPass",
     summary: "Campus events and ticketing for Thompson Rivers University.",
-    context: "Team project, COMP 3540",
+    context: "Course project, COMP 3540: Advanced Web Programming",
     description:
       "Students find events on a campus map, hold seats, buy tickets through a simulated checkout and get a QR ticket. Clubs sell tickets, door staff check people in, and university staff approve clubs and events. Built without frameworks or libraries.",
     role: "Lead developer.",
@@ -624,7 +624,6 @@ export const projects: Project[] = [
               text: "Students find events on a map of the campus, hold seats, buy tickets through a simulated checkout and get a QR ticket. Clubs run their own pages and sell tickets, door staff check people in, and university staff approve clubs and events.",
             },
             { type: "summary" },
-            { type: "p", text: "[TODO: add a sentence or two on the parts you built yourself]" },
             { type: "diagram" },
           ],
         },
@@ -698,10 +697,10 @@ export const projects: Project[] = [
   {
     slug: "skinsense",
     name: "SkinSense Pro",
-    summary: "Mobile skincare app with barcode scanning.",
+    summary: "AI-powered skincare app that scans barcodes and scores products for your skin.",
     context: "Mobile development course, Fall 2024",
     description:
-      "Scan a product's barcode to look at its ingredients and get recommendations that suit your skin. Firebase handles sign-in and data, and GPT-4 is used for image analysis.",
+      "The app works out your skin type from what you tell it about your skin, and the AI builds a skincare routine plan from that. Scan the barcode of any cosmetic product and it lists every ingredient, then the AI judges those ingredients for your skin type and scores whether the product is worth buying. Firebase handles sign-in and data.",
     role: "Lead developer. I built the Android app in Java, set up Firebase with user sign-in, and built the barcode scanning.",
     stack: ["Java", "Android", "Firebase", "GPT-4"],
     links: [
@@ -718,13 +717,14 @@ export const projects: Project[] = [
       [{ label: "Android app", detail: "Java", kind: "client" }],
       [
         { label: "Firebase", detail: "Sign-in and data", kind: "data" },
-        { label: "GPT-4", detail: "Image analysis", kind: "service" },
+        { label: "Open product database", detail: "Ingredient lists", kind: "data" },
+        { label: "AI", detail: "Routine plan and ingredient score", kind: "service" },
       ],
     ],
     pageLabel: "Project details",
     page: {
       metaDescription:
-        "SkinSense Pro is an Android skincare app with barcode scanning, built in Java with Firebase. Ahsan Habib Niloy was the lead developer.",
+        "SkinSense Pro is an AI-powered Android skincare app. It works out your skin type, builds a routine plan and scans product barcodes to score ingredients for your skin. Ahsan Habib Niloy was the lead developer.",
       stack: ["Java", "XML", "Figma", "Android", "Firebase"],
       sections: [
         {
@@ -733,11 +733,11 @@ export const projects: Project[] = [
           blocks: [
             {
               type: "lede",
-              text: "SkinSense Pro is an Android app that helps you find skincare products that suit your skin.",
+              text: "SkinSense Pro is an AI-powered Android app that helps you find cosmetic products that suit your skin.",
             },
             {
               type: "p",
-              text: "Choose your skin type, then browse suggestions, search for products, or scan a product's barcode with the camera. Each product page lists its ingredients grouped by risk level and links to where you can buy it. You can like products to keep them, and the app keeps a list of everything you scanned.",
+              text: "With thousands of products on the market, choosing the right one can feel overwhelming. SkinSense Pro answers the question before you buy: scan a product's barcode and the app shows what is in it, whether those ingredients are good for your skin, and a score for how worth buying it is.",
             },
             { type: "summary" },
             {
@@ -745,6 +745,37 @@ export const projects: Project[] = [
               href: "https://youtube.com/shorts/x9dly2Enjko",
               label: "Watch the demo video",
               image: { src: "/skinsense-cover.jpg", width: 800, height: 533 },
+            },
+          ],
+        },
+        {
+          id: "how-it-works",
+          heading: "How it works",
+          blocks: [
+            {
+              type: "items",
+              items: [
+                {
+                  title: "It learns your skin type",
+                  text: "The app starts with what you tell it about your skin: how dry it is, and how it reacts to certain ingredients and to its environment. From that it works out your skin type.",
+                },
+                {
+                  title: "It builds a routine for you",
+                  text: "Based on your skin type, the AI creates a skincare routine plan.",
+                },
+                {
+                  title: "It reads any product's ingredients",
+                  text: "The biggest feature. Point the camera at the barcode of any cosmetic product and the app lists every ingredient in it. The ingredient lists come from an open product database.",
+                },
+                {
+                  title: "It scores the product for you",
+                  text: "The AI checks those ingredients against your skin type, decides whether they are good for your skin or not, and gives the product a score that tells you if it is worth buying.",
+                },
+                {
+                  title: "It remembers what you find",
+                  text: "Log in to a personal home page with the latest deals and promotions, and browse by category: body care, hair care, makeup and skincare. Tap any product to learn more. Save favourites to the Liked list, and every product you scan is added to your Scanned items, so you can come back to them any time.",
+                },
+              ],
             },
           ],
         },
