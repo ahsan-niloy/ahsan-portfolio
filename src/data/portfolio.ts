@@ -169,18 +169,19 @@ export const projects: Project[] = [
   {
     slug: "dermixa",
     name: "Dermixa",
-    summary: "AI skin-health triage platform for a university research team.",
-    context: "Research project at Thompson Rivers University, funded by a university grant",
+    summary: "AI skin-health triage platform, from an idea by Prof. Ghazanfar Latif.",
+    context:
+      "Research project at Thompson Rivers University, funded by a university grant. Prof. Latif gave me the opportunity to build it.",
     description:
       "Chat with an assistant, upload a photo of a skin concern, and get the closest matching conditions, how urgent it looks and what to do next. I built the backend and the deployment: a FastAPI and PostgreSQL service that runs deep-learning models in memory-capped Docker containers on a shared production server, with CI, backups and automatic rollback.",
-    role: "Backend and DevOps engineer, sole developer. I built the API, data layer, model serving, containers, CI and deployment.",
+    role: "Sole developer, backend and DevOps. I built the API, data layer, model serving, containers, CI and deployment.",
     stack: ["Python", "FastAPI", "PostgreSQL", "Docker Compose", "GitHub Actions", "PyTorch", "React Native"],
     links: [],
     image: {
       src: "/dermixa-cover.jpg",
-      alt: "Three phone screens from the Dermixa patient app: the home screen, a skin check question and the assistant chat",
+      alt: "Dermixa case study cover with the admin portal and two phone screens of the patient app, made with Prof. Ghazanfar Latif",
       width: 1280,
-      height: 753,
+      height: 720,
     },
     diagram: [
       [
@@ -198,7 +199,7 @@ export const projects: Project[] = [
     pageLabel: "Read the case study",
     page: {
       metaDescription:
-        "Dermixa is an AI skin-health triage platform built at Thompson Rivers University. Ahsan Habib Niloy built the FastAPI backend, the model serving and the deployment pipeline.",
+        "Dermixa is an AI skin-health triage platform, an idea of Prof. Ghazanfar Latif at Thompson Rivers University. Ahsan Habib Niloy was the developer: the FastAPI backend, the model serving and the deployment.",
       ogImage: {
         src: "/dermixa-social.jpg",
         alt: "Dermixa case study: an AI skin-health triage platform, built end to end as backend and DevOps, with the admin portal and the patient app",
@@ -239,10 +240,20 @@ export const projects: Project[] = [
               type: "p",
               text: "The result lists the closest matching conditions, how urgent it looks and sensible next steps. It is built for triage and navigation, not diagnosis. A separate admin portal lets the research team upload, version, test and promote new AI models without touching code.",
             },
+            {
+              type: "facts",
+              rows: [
+                {
+                  term: "Idea and research",
+                  text: "Prof. Ghazanfar Latif, Thompson Rivers University. Dermixa is his idea, and he gave me the opportunity to build it.",
+                },
+                { term: "Funding", text: "A Thompson Rivers University grant." },
+              ],
+            },
             { type: "summary" },
             {
               type: "p",
-              text: "I was awarded a grant from Thompson Rivers University to build it with Prof. Ghazanfar Latif. The platform was designed to host his published research on deep-learning skin lesion classification (hybrid CNN features, monkeypox, chickenpox and measles). The goal was a real, deployable system he could run on his own server, not a slide deck.",
+              text: "The platform was designed to host Prof. Latif's published research on deep-learning skin lesion classification (hybrid CNN features, monkeypox, chickenpox and measles). The goal was a real, deployable system he could run on his own server, not a slide deck.",
             },
             {
               type: "p",
@@ -568,7 +579,7 @@ export const projects: Project[] = [
             },
             {
               type: "note",
-              text: "Developed by Ahsan Habib Niloy at Thompson Rivers University, supervised by Prof. Ghazanfar Latif, with funding from a university grant.",
+              text: "Dermixa is the idea and the research of Prof. Ghazanfar Latif at Thompson Rivers University. He gave me the opportunity to build it and supervised the project. Developed by Ahsan Habib Niloy, with funding from a university grant.",
             },
           ],
         },
