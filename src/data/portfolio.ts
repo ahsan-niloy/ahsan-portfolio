@@ -64,7 +64,7 @@ export const nav = [
 
 export const about = [
   "I'm a full-stack developer with a focus on cloud and DevOps. I'm finishing a Bachelor of Computer Science at Thompson Rivers University and graduate in April 2027.",
-  "I also co-own Rule off Thirds, a digital marketing and production agency, where I work on self-hosted infrastructure, automation tooling, and websites and systems for clients.",
+  "I also co-own Rule off Thirds, a digital marketing and production agency, where I work on self-hosted infrastructure, automation tooling, and systems for clients.",
   "Born in Bangladesh and now based in Kamloops, I like solving problems and turning creative ideas into software people can use.",
 ];
 
@@ -96,7 +96,7 @@ export const experience = [
     points: [
       "Self-hosted infrastructure",
       "Automation tooling",
-      "Client websites and systems",
+      "Client systems",
     ],
     tools: "[TODO: tools you use here, such as hosting, containers or CI]",
   },
