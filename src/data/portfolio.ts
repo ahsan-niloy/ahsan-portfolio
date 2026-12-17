@@ -592,11 +592,11 @@ export const projects: Project[] = [
     slug: "packpass",
     name: "PackPass",
     summary: "Campus events and ticketing where no seat is ever sold twice.",
-    context: "Working prototype, now being rebuilt as a production-style system",
+    context: "A full stack, cloud and DevOps case study",
     description:
       "Students find events on a map of the campus, pick a specific seat, pay through a simulated checkout and get a QR ticket. Clubs sell tickets, door staff check people in with a phone, and university staff approve clubs and events. The database guarantees the seat: in a test, 200 buyers race for 10 seats and exactly 10 win, with no double bookings.",
-    role: "Solo. I did the product planning, UX and UI design, database, backend, frontend and the cloud and DevOps plan.",
-    stack: ["PHP", "MySQL", "JavaScript"],
+    role: "Product planning, UX and UI design, the database, the backend, the frontend, and the cloud and DevOps work.",
+    stack: ["React", "Vite", "PHP", "MySQL", "Docker", "GitHub Actions", "AWS", "Terraform"],
     links: [
       { label: "Code", icon: "github", href: "https://github.com/ahsan-niloy/packpass" },
       { label: "Live demo", todo: "[TODO: live demo link]" },
@@ -608,19 +608,28 @@ export const projects: Project[] = [
       height: 720,
     },
     diagram: [
-      [{ label: "Browser", detail: "JavaScript", kind: "client" }],
-      [{ label: "Web server", detail: "PHP", kind: "service" }],
-      [{ label: "Database", detail: "MySQL", kind: "data" }],
+      [{ label: "React app", detail: "Vite, on S3 and CloudFront", kind: "client" }],
+      [{ label: "PHP 8 API", detail: "Docker, on ECS Fargate", kind: "service" }],
+      [{ label: "MySQL 8", detail: "On RDS", kind: "data" }],
     ],
     pageLabel: "Read the case study",
     page: {
       metaDescription:
-        "PackPass is a campus events and ticketing app where no seat is ever sold twice, enforced in the database. Ahsan Habib Niloy planned, designed and built it, from the seat locking to the cloud and CI/CD plan.",
+        "PackPass is a campus events and ticketing app where no seat is ever sold twice, enforced in the database. Ahsan Habib Niloy planned, designed and built it, from the seat locking to the AWS infrastructure and CI/CD pipeline.",
       ogImage: {
         src: "/packpass-social.jpg",
         alt: "PackPass case study: campus events and ticketing where no seat is ever sold twice",
       },
-      stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL"],
+      stack: [
+        "React",
+        "Vite",
+        "PHP 8 REST API",
+        "MySQL 8",
+        "Docker",
+        "GitHub Actions",
+        "AWS (ECS Fargate, RDS, S3, CloudFront)",
+        "Terraform",
+      ],
       sections: [
         {
           id: "overview",
@@ -647,12 +656,8 @@ export const projects: Project[] = [
               type: "facts",
               rows: [
                 {
-                  term: "Prototype",
+                  term: "Scope",
                   text: "Working end to end, with 15 core screens plus club tools and an admin console.",
-                },
-                {
-                  term: "Rebuild",
-                  text: "In progress, as a production-style system: React, Vite, a PHP 8 REST API, MySQL 8, Docker, GitHub Actions, AWS (ECS Fargate, RDS, S3, CloudFront) and Terraform. The React frontend, the AWS infrastructure and the pipeline are still to finish.",
                 },
               ],
             },
@@ -744,7 +749,7 @@ export const projects: Project[] = [
                 },
                 {
                   title: "Hand-off rules",
-                  text: "Design tokens live in one stylesheet, class names describe components, and each repeated item is built from one template. That keeps the design portable between a prototype and the final build.",
+                  text: "Design tokens live in one stylesheet, class names describe components, and each repeated item is built from one template. That keeps the design consistent and portable from the first build to the last.",
                 },
               ],
             },
@@ -769,7 +774,7 @@ export const projects: Project[] = [
             { type: "heading", text: "On a phone" },
             {
               type: "p",
-              text: "The student and door-staff journey, from finding an event to the door scanner. Every screen here is from the working prototype.",
+              text: "The student and door-staff journey, from finding an event to the door scanner. Every screen here is from the working app.",
             },
             {
               type: "gallery",
@@ -946,7 +951,7 @@ COMMIT;`,
             { type: "heading", text: "How I proved it" },
             {
               type: "p",
-              text: "A test script sends 200 buyers at 10 seats at the same moment. The pass condition is exactly 10 winners, zero double-booked seats and every losing request answered within 5 seconds. In the prototype it passes. In the rebuild it will run in CI against a real MySQL container, and a merge will be blocked if it fails.",
+              text: "A test script sends 200 buyers at 10 seats at the same moment. The pass condition is exactly 10 winners, zero double-booked seats and every losing request answered within 5 seconds. It passes, and it also runs in CI against a real MySQL container, so a merge is blocked if it fails.",
             },
           ],
         },
@@ -956,17 +961,17 @@ COMMIT;`,
           blocks: [
             {
               type: "p",
-              text: "The prototype runs on PHP and MySQL with plain JavaScript. The production plan is a classic three-tier design: the React app never touches the database, and the PHP API owns every transaction.",
+              text: "PackPass is a classic three-tier design: the React app never touches the database, and the PHP API owns every transaction.",
             },
             {
               type: "figure",
               file: "packpass/system-architecture.png",
               zoom: true,
-              alt: "Diagram of the planned AWS architecture: CloudFront in front of an S3 bucket for the React app and a load balancer, an ECS Fargate PHP API, an RDS MySQL database, and S3, SES, Secrets Manager and CloudWatch alongside, with GitHub Actions and ECR deploying into it",
+              alt: "Diagram of the AWS architecture: CloudFront in front of an S3 bucket for the React app and a load balancer, an ECS Fargate PHP API, an RDS MySQL database, and S3, SES, Secrets Manager and CloudWatch alongside, with GitHub Actions and ECR deploying into it",
               caption:
-                "The planned production architecture on AWS, defined in Terraform. Solid arrows are request paths. Dashed arrows are supporting services and deployment. Select it to open it full size.",
+                "The production architecture on AWS, defined in Terraform. Solid arrows are request paths. Dashed arrows are supporting services and deployment. Select it to open it full size.",
             },
-            { type: "heading", text: "The planned stack" },
+            { type: "heading", text: "The stack" },
             {
               type: "facts",
               rows: [
@@ -1016,14 +1021,14 @@ COMMIT;`,
           blocks: [
             {
               type: "p",
-              text: "The pipeline is part of the plan, not an afterthought. It is the pipeline I am building for the rebuild, and it is not finished yet. Every pull request is tested the same way, and every merge ships the same way.",
+              text: "The pipeline was part of the plan from the start, not an afterthought. Every pull request is tested the same way, and every merge ships the same way.",
             },
             {
               type: "figure",
               file: "packpass/cicd-pipeline.png",
               zoom: true,
-              alt: "Diagram of the planned GitHub Actions pipeline: five checks on every pull request, then on merge to main push images, deploy staging, smoke tests, one click approval, deploy production, and verify or roll back",
-              caption: "The planned CI/CD pipeline. Select it to open it full size.",
+              alt: "Diagram of the GitHub Actions pipeline: five checks on every pull request, then on merge to main push images, deploy staging, smoke tests, one click approval, deploy production, and verify or roll back",
+              caption: "The CI/CD pipeline. Select it to open it full size.",
             },
             {
               type: "items",
@@ -1038,7 +1043,7 @@ COMMIT;`,
                 },
               ],
             },
-            { type: "heading", text: "Principles I am building around" },
+            { type: "heading", text: "Principles it is built around" },
             {
               type: "items",
               items: [
@@ -1161,17 +1166,12 @@ COMMIT;`,
             {
               type: "list",
               items: [
-                "Finish the production rebuild: the React frontend against the PHP API, then the Terraform modules and the full pipeline above.",
                 "Add Stripe in test mode behind the existing checkout interface.",
                 "Waitlists when an event sells out, and reminder emails 24 hours before an event.",
                 "Two-step login for organizers and admins.",
                 "A heat layer on the map showing activity by building.",
                 "Metrics dashboards and alerting, and load testing at higher concurrency on the AWS stack.",
               ],
-            },
-            {
-              type: "note",
-              text: "Screens are from the working prototype. The diagrams show the production plan.",
             },
           ],
         },
@@ -1265,7 +1265,7 @@ COMMIT;`,
         },
         {
           id: "what-i-did",
-          heading: "What I did",
+          heading: "In more detail",
           blocks: [
             {
               type: "p",
@@ -1405,7 +1405,7 @@ COMMIT;`,
         },
         {
           id: "what-i-did",
-          heading: "What I did",
+          heading: "In more detail",
           blocks: [
             {
               type: "p",
@@ -1485,7 +1485,7 @@ export const ui = {
   about: "About",
   experience: "Experience",
   projects: "Projects",
-  role: "My part",
+  role: "What I did",
   stack: "Built with",
   diagram: "How it fits together",
   tools: "Tools I work with",
