@@ -1,0 +1,42 @@
+---
+// The dark and light switch. Hidden until the script runs, since it does nothing without it.
+import { ui } from "../../data/portfolio";
+import Icon from "./Icon.astro";
+---
+
+<button
+  type="button"
+  class="btn theme"
+  data-theme-toggle
+  data-to-light={ui.lightMode}
+  data-to-dark={ui.darkMode}
+  hidden
+>
+  <span class="when-dark"><Icon name="sun" size={16} /></span>
+  <span class="when-light"><Icon name="moon" size={16} /></span>
+  <span data-theme-label>{ui.lightMode}</span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]")!;
+  const label = button.querySelector<HTMLElement>("[data-theme-label]")!;
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function apply(theme: "dark" | "light") {
+    root.dataset.theme = theme;
+    label.textContent = theme === "dark" ? button.dataset.toLight! : button.dataset.toDark!;
+    themeColor?.setAttribute("content", theme === "dark" ? "#131313" : "#ffffff");
+  }
+
+  apply(root.dataset.theme === "light" ? "light" : "dark");
+  button.hidden = false;
+
+  button.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    apply(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {}
+  });
+</script>

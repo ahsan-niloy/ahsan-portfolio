@@ -1,0 +1,11 @@
+---
+// Goes in <head>. Runs before the first paint so a saved light choice never flashes dark.
+---
+
+<script is:inline>
+  try {
+    if (localStorage.getItem("theme") === "light") {
+      document.documentElement.dataset.theme = "light";
+    }
+  } catch {}
+</script>

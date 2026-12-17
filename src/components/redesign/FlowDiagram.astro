@@ -1,0 +1,175 @@
+---
+// A small system diagram in the editorial palette. Short chains of three or fewer read left to
+// right on wide screens, and everything else reads top to bottom. Colours come from the page.
+import type { DiagramNode } from "../../data/portfolio";
+
+interface Props {
+  tiers: DiagramNode[][];
+  label: string;
+  caption?: string;
+}
+
+const { tiers, label, caption } = Astro.props;
+const row = tiers.length <= 3;
+---
+
+<figure class="figure">
+  <ol class:list={["flow", { row }]} aria-label={label}>
+    {
+      tiers.map((tier) => (
+        <li class="tier">
+          {tier.map((node) => (
+            <div class={`node ${node.kind}`}>
+              <b>{node.label}</b>
+              <span>{node.detail}</span>
+            </div>
+          ))}
+        </li>
+      ))
+    }
+  </ol>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: 0;
+  }
+
+  .flow {
+    --gap: 36px;
+    --twin: 12px;
+    --line: 1.5px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tier {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--twin);
+  }
+
+  .node {
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 200px;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 290px;
+    min-height: 66px;
+    padding: 10px 14px;
+    border: var(--line) solid var(--edge);
+    border-radius: 8px;
+    background: var(--wash);
+    color: var(--ink);
+    font-family: var(--sans);
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  b {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  span {
+    color: var(--quiet);
+    font-size: 0.85rem;
+  }
+
+  /* A database gets rounded ends, and hardware gets a dashed edge. */
+  .data {
+    border-radius: 24px / 12px;
+  }
+
+  .device {
+    border-style: dashed;
+  }
+
+  /* Arrows. Every node after the first tier gets a line and a head that point at it. */
+  .tier + .tier .node::before,
+  .tier + .tier .node::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+  }
+
+  .tier + .tier .node::before {
+    bottom: calc(100% + var(--line));
+    width: 2px;
+    height: var(--gap);
+    margin-left: -1px;
+    background: var(--edge);
+  }
+
+  .tier + .tier .node::after {
+    bottom: calc(100% + var(--line));
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top: 8px solid var(--edge);
+  }
+
+  /* When two nodes of one tier stack on a phone, only the top one takes the arrow. */
+  @media (max-width: 460px) {
+    .tier .node + .node::before,
+    .tier .node + .node::after {
+      display: none;
+    }
+  }
+
+  figcaption {
+    margin-top: 20px;
+    max-width: 58ch;
+    color: var(--quiet);
+    font: 400 0.9rem/1.6 var(--sans);
+  }
+
+  @media (min-width: 640px) {
+    .flow.row {
+      flex-direction: row;
+      align-items: center;
+      gap: calc(var(--gap) + 8px);
+    }
+
+    .flow.row .tier {
+      flex: 1 1 0;
+      flex-direction: column;
+      flex-wrap: nowrap;
+    }
+
+    .flow.row .node {
+      flex: none;
+      width: 100%;
+      max-width: none;
+    }
+
+    .flow.row .tier + .tier .node::before {
+      bottom: auto;
+      left: auto;
+      right: calc(100% + var(--line));
+      top: calc(50% - 1px);
+      width: calc(var(--gap) + 8px);
+      height: 2px;
+      margin: 0;
+    }
+
+    .flow.row .tier + .tier .node::after {
+      bottom: auto;
+      left: auto;
+      right: calc(100% + var(--line));
+      top: calc(50% - 6px);
+      margin: 0;
+      border: 6px solid transparent;
+      border-right: 0;
+      border-left: 8px solid var(--edge);
+    }
+  }
+</style>
