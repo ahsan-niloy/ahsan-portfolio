@@ -597,10 +597,7 @@ export const projects: Project[] = [
       "Students find events on a map of the campus, pick a specific seat, pay through a simulated checkout and get a QR ticket. Clubs sell tickets, door staff check people in with a phone, and university staff approve clubs and events. The database guarantees the seat: in a test, 200 buyers race for 10 seats and exactly 10 win, with no double bookings.",
     role: "Product planning, UX and UI design, the database, the backend, the frontend, and the cloud and DevOps work.",
     stack: ["React", "Vite", "PHP", "MySQL", "Docker", "GitHub Actions", "AWS", "Terraform"],
-    links: [
-      { label: "Code", icon: "github", href: "https://github.com/ahsan-niloy/packpass" },
-      { label: "Live demo", todo: "[TODO: live demo link]" },
-    ],
+    links: [],
     image: {
       src: "/packpass-cover.jpg",
       alt: "PackPass case study cover: an event list beside the campus map, a ticket with a QR code and the door scanner on a phone",
@@ -1186,7 +1183,7 @@ export const projects: Project[] = [
     page: {
       metaDescription:
         "SkinSense Pro is an AI-powered Android skincare app. It works out your skin type, builds a routine plan and scans product barcodes to score ingredients for your skin. Ahsan Habib Niloy was the lead developer.",
-      stack: ["Java", "XML", "Figma", "Android", "Firebase"],
+      stack: ["Java", "XML", "Figma", "Android", "Firebase", "GPT-4"],
       sections: [
         {
           id: "overview",
