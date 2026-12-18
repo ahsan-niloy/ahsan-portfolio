@@ -309,6 +309,10 @@ html[data-theme="light"] .s2 .when-light {
   gap: 8px 32px;
 }
 
+.s2 .job + .job {
+  margin-top: 64px;
+}
+
 .s2 .when {
   font: 400 0.9rem/1.8 var(--sans);
   color: var(--quiet);
