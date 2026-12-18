@@ -29,8 +29,7 @@ const url = path ? new URL(path, site.url).href : site.url;
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="author" content={person.name} />
-<!-- Preview pages stay out of search results. Remove this from the style you pick. -->
-<meta name="robots" content="noindex" />
+<link rel="canonical" href={url} />
 <meta name="theme-color" content={themeColor} />
 <link rel="icon" href={site.favicon} />
 

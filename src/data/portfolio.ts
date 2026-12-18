@@ -1,5 +1,5 @@
 /**
- * All the text for the redesigned portfolio lives here. Every style reads from this file.
+ * All the text for the portfolio lives here. Every page reads from this file.
  *
  * Anything written as [TODO: ...] shows up highlighted on the page.
  * Replace the bracketed text with the real value and the highlight goes away.
@@ -9,13 +9,13 @@ export const site = {
   url: "https://ahsanniloy.com",
   title: "Ahsan Habib Niloy | Full-stack developer, cloud and DevOps",
   description:
-    "Full-stack developer in Kamloops, BC, focused on cloud and DevOps. Computer Science at Thompson Rivers University, graduating April 2027. Projects, experience and contact.",
+    "Full-stack developer in Kamloops, BC, focused on cloud and DevOps. Computing Science at Thompson Rivers University, graduating April 2027. Projects, experience and contact.",
   ogImage: "/og.png",
   ogImageAlt:
     "Ahsan Habib Niloy, full-stack developer, cloud and DevOps focused, Kamloops, British Columbia",
   favicon: "/main-logo.jpg",
-  /** Where the project pages send "Back to projects". Change to "/" once style 2 is the home page. */
-  home: "/styles/2",
+  /** Where the project pages send "Back to projects". */
+  home: "/",
 };
 
 export const person = {
@@ -27,7 +27,7 @@ export const person = {
   status: "Looking for developer roles",
   photo: { src: "/main-logo.jpg", alt: "Portrait of Ahsan Habib Niloy" },
   education: {
-    degree: "Bachelor of Computer Science",
+    degree: "Bachelor of Computing Science",
     school: "Thompson Rivers University",
     graduation: "April 2027",
   },
@@ -53,7 +53,6 @@ export const links = {
     label: "Resume",
     href: "/Ahsan-Resume.pdf",
     handle: "Resume (PDF)",
-    todo: "[TODO: update PDF]",
   },
 };
 
@@ -65,7 +64,7 @@ export const nav = [
 ];
 
 export const about = [
-  "I'm a full-stack developer with a focus on cloud and DevOps. I'm finishing a Bachelor of Computer Science at Thompson Rivers University and graduate in April 2027.",
+  "I'm a full-stack developer with a focus on cloud and DevOps. I'm finishing a Bachelor of Computing Science at Thompson Rivers University and graduate in April 2027.",
   "I also co-own Rule off Thirds, a digital marketing and production agency, where I work on self-hosted infrastructure, automation tooling, and systems for clients.",
   "Born in Bangladesh and now based in Kamloops, I like solving problems and turning creative ideas into software people can use.",
 ];
@@ -90,15 +89,27 @@ export const tools = [
 
 export const experience = [
   {
+    role: "Software Developer",
+    org: "Research Project",
+    orgNote: "Thompson Rivers University, supervised by Prof. Ghazanfar Latif",
+    dates: "November 2026 to present",
+    link: { label: "Dermixa case study", href: "/projects/dermixa" },
+    points: [
+      "Backend for Dermixa, a grant-funded AI skin-health triage platform",
+      "FastAPI and PostgreSQL, serving PyTorch and ONNX models",
+      "Docker deployment and GitHub Actions CI",
+    ],
+  },
+  {
     role: "Co-owner",
     org: "Rule off Thirds",
     orgNote: "Digital marketing and production agency",
     dates: "March 2025 to present",
     link: { label: "ruleoffthirds.com", href: "https://ruleoffthirds.com/" },
     points: [
-      "Self-hosted infrastructure",
-      "Automation tooling",
-      "Client systems",
+      "Built the studio's website with Next.js, TypeScript and Tailwind CSS on Cloudflare",
+      "Built a lead CRM in Google Apps Script with Gemini-drafted replies and scheduled follow-ups",
+      "Self-host n8n and build AI workflows for small-business clients",
     ],
   },
 ];
@@ -1487,58 +1498,5 @@ export const ui = {
   projectContact: "Questions about this project? Email is the quickest way to reach me.",
   playVideo: "opens YouTube in a new tab",
   fullSize: "full size, opens in a new tab",
-  allStyles: "All styles",
-  styleSwitcher: "Switch style",
   newTab: "opens in a new tab",
-};
-
-export const facts = {
-  location: "Location",
-  school: "School",
-  degree: "Degree",
-  graduates: "Graduates",
-  role: "Role",
-  status: "Status",
-};
-
-/** Text used only by the terminal style. */
-export const terminal = {
-  user: "visitor@ahsanniloy.com",
-  whoami: "whoami",
-  commands: {
-    about: "cat about.md",
-    experience: "cat experience.log",
-    projects: "ls projects/",
-    contact: "./contact.sh",
-  },
-  end: "exit",
-};
-
-/** The /styles chooser page. */
-export const stylesPage = {
-  title: "Pick a portfolio style",
-  intro:
-    "Four designs, one set of content. Open each on your computer and your phone, then pick one.",
-  styles: [
-    {
-      id: 1,
-      name: "Navy",
-      note: "Dark navy with a soft apricot accent. Entries light up as you point at them.",
-    },
-    {
-      id: 2,
-      name: "Editorial",
-      note: "Roomy serif layout in black and white, dark by default with a light mode.",
-    },
-    {
-      id: 3,
-      name: "Terminal",
-      note: "Shell prompts and monospace headings, with plain sans text for reading.",
-    },
-    {
-      id: 4,
-      name: "Architecture",
-      note: "Every project drawn as a small system diagram, so a reader sees how it fits together.",
-    },
-  ],
 };
